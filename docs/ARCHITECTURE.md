@@ -89,7 +89,7 @@ The engine turns a directory of agreements into an [OPF](OPF-SPEC.md) playbook. 
           and the digest_version 5 digest are derived from it (precedent.py)
         - every evidence count counts DISTINCT DEALS; nothing is read from a
           judged verdict or risk direction
-        - one format only: OPF 0.1–0.4 and digest 2 were retired (issues #238, #233)
+        - one format only: OPF 0.1–0.5 and digest 2 were retired (issues #238, #233)
                                      │
             ┌──────────────────────────────────────────────────────────────┐
   OUTPUT    │  playbook.opf.json (validates: playbook.schema-0.6.json)     │

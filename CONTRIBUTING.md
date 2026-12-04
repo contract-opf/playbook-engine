@@ -5,8 +5,8 @@ compiler. By participating you agree to our
 [Code of Conduct](CODE_OF_CONDUCT.md). Two things live in this repository, and they have different bars:
 
 - **The OPF standard** (`docs/OPF-SPEC.md`, `spec/playbook.schema-0.6.json`)
-  — the one format the engine reads and writes. The 0.1–0.3 schemas were
-  retired (issue #238; git history keeps them); `docs/OPF-SPEC-v0.1.md` is
+  — the one format the engine reads and writes. The 0.1–0.5 schemas were
+  retired (issues #238, #233; git history and contract-opf/opf keep them); `docs/OPF-SPEC-v0.1.md` is
   retained for history only.
 - **The engine** (`playbook_engine/`) — the compiler that produces OPF
   playbooks from a corpus of negotiated agreements.
@@ -51,15 +51,17 @@ Code changes need a green `make all` and a focused diff. **Spec/schema
 changes carry a higher bar** — the format is an interface others build on:
 
 - a rationale (what can't be expressed today, and why this shape),
-- the schema change as a NEW schema file (currently `spec/playbook.schema-0.6.json`; published schemas are never edited in place),
+- the schema change as a NEW schema file (currently `spec/playbook.schema-0.6.json`; a published `opf_version` is frozen; see §11 for the one disclosed exception),
 - an updated reference playbook (`examples/nda/playbook.opf.json` must keep
   validating and reproducing from its committed inputs — CI enforces this
   via `tests/test_examples_validate.py` and
   `tests/test_nda_derive_reproducible.py`),
 - a spec-text update (`docs/OPF-SPEC.md`) including Appendix B changelog,
-- a note on versioning impact: as of OPF 1.0, 1.x changes are additive-only
-  (new OPTIONAL fields, new `x_*` extensions); removing/retyping a field or
-  changing a normative MUST requires 2.0 (see §11 Versioning & migration).
+- a note on versioning impact: within a major version, changes are
+  additive-only (new OPTIONAL fields, new `x_*` extensions, each under a new
+  `opf_version`); adding a REQUIRED field, removing or retyping a field, or
+  changing a normative MUST takes a new `opf_version` and the next major
+  version of the spec and engine (see §11 Versioning & migration).
   A new or changed MUST — even one that touches no schema field — needs its
   own `CHANGELOG.md` entry under a `### Normative rule changes` heading.
 
@@ -91,8 +93,9 @@ Maintainer-only. `docker-publish.yml` and `pypi-publish.yml` do the actual
 publishing; this is the sequence that fires them (issue #114).
 
 1. **Bump the version.** `pyproject.toml` `[project].version`, following
-   the §11 stability policy above (1.x is additive-only; see issue #113
-   for the 1.0.0 precedent).
+   the §11 stability policy above (additive-only within a major version;
+   see issue #113 for the 1.0.0 precedent and the 2.0.0 CHANGELOG entry
+   for the first major bump under it).
 2. **Update `CHANGELOG.md`.** A new `## [X.Y.Z] - YYYY-MM-DD` entry. Any
    new or changed normative MUST — schema-touching or not — gets its own
    `### Normative rule changes` entry, per the changelog's own header

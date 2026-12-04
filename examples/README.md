@@ -172,7 +172,7 @@ OK  out/quickstart-demo/index.html
 Open `out/quickstart-demo/index.html` in a browser. Its tabs:
 
 - **Start here**: the playbook's identity (`content_hash`, OPF version,
-  perspective), the file paths, and the steps to install it in the toaster.
+  perspective), the file paths, and the steps to install it in [Contract Toaster](https://github.com/contract-opf/contract-toaster).
 - **Playbook**: the posture, floor and digest per clause.
 - **Evidence**: each clause's precedent (how it opened, what was signed, what
   was refused, deal counts).
@@ -183,7 +183,7 @@ Review and edits are optional; they save to `overrides.json` (the page's
 Connect folder button in Chrome or Edge, otherwise Download edits), which
 `playbook apply-overrides` folds in. Step 5's interview means the Floor and
 Posture sections now carry real content instead of the empty-section markers.
-The toaster reads `playbook.opf.json` directly; the page is for people.
+Contract Toaster reads `playbook.opf.json` directly; the page is for people.
 <!-- quickstart:end -->
 
 `out/quickstart-demo/` (and `out/` generally) is `.gitignore`d — safe to
@@ -198,9 +198,15 @@ until this file is updated to match.
 ## Docker variant
 
 Same steps, run inside the reproducible Docker image instead of a local
-venv (see the main README for why you'd pick Docker for a real corpus):
+venv (see the main README for why you'd pick Docker for a real corpus).
+A plain `docker build` is fine here because these commands run the image
+directly; only `make docker-run` checks the image's version stamp, so use
+`make docker-build` if you go on to use that target. The prebuilt
+`ghcr.io/contract-opf/playbook-engine:v2.1.0` image works in place of
+`playbook-engine` too:
 
 ```sh
+mkdir -p out/quickstart-demo
 docker build -t playbook-engine .
 
 docker run --rm -it \

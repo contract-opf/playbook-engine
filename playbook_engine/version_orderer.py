@@ -220,7 +220,7 @@ class HintsError(ValueError):
     an underscore-joined year suffix — a realistic corpus-folder or
     YAML-alias naming convention, not a contrived one) silently defeats
     that whole-word match (see ``entity_registry._fuzzy_name_pattern``'s
-    ``(?<!\w)NAME(?!\w)`` boundary). The caller already has the quarantine
+    ``(?<!\\w)NAME(?!\\w)`` boundary). The caller already has the quarantine
     record's own ``document_id`` to say WHICH document failed; these
     messages only need to say HOW.
     """
@@ -285,7 +285,7 @@ def _yaml_error_detail(exc: yaml.YAMLError) -> str:
        glued to a trailing suffix this way (a realistic corpus-folder/
        YAML-alias naming convention) defeats
        ``entity_registry._fuzzy_name_pattern``'s whole-word
-       ``(?<!\w)NAME(?!\w)`` boundary check (``_`` is itself a ``\w``
+       ``(?<!\\w)NAME(?!\\w)`` boundary check (``_`` is itself a ``\\w``
        character), so ``pipeline.mine_corpus``'s downstream defense-in-depth
        pseudonymization pass over quarantine.json's ``reason`` field cannot
        be relied on to catch this either — it must be closed here, at the

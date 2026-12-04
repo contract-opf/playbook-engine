@@ -40,7 +40,7 @@ def test_version() -> None:
     runner = CliRunner()
     result = runner.invoke(cli, ["--version"])
     assert result.exit_code == 0
-    assert "2.0.0" in result.output
+    assert "2.1.0" in result.output
 
 
 def test_validate_stub_exits_nonzero() -> None:

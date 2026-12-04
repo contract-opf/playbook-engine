@@ -23,12 +23,15 @@ corpus of agreements  ──►  playbook-engine  ──►  playbook.opf.json
  signed + drafts)           + LLM judgment)        schema-validated
 ```
 
-## Try it in one minute — no API key
+## Try it in a few minutes — no API key
 
 The quickstart runs the full pipeline over a committed synthetic corpus
-with canned judgments, from fresh clone to a validating playbook:
+with canned judgments, from fresh clone to a validating playbook
+(Python 3.11+):
 
 ```sh
+git clone https://github.com/contract-opf/playbook-engine.git
+cd playbook-engine
 python3 -m venv .venv
 source .venv/bin/activate
 make install
@@ -45,7 +48,8 @@ playbook view bundle out/quickstart-demo
 The payoff is that last command: it writes `out/quickstart-demo/index.html`,
 the one human-readable artifact — a single tabbed page (Start here, Playbook,
 Evidence, an optional Review, Posture & Floor) carrying the hard lines and
-posture the interview step above authored, the toaster install steps, and its
+posture the interview step above authored, the install steps for
+[Contract Toaster](#use-your-playbook), and its
 canonical OPF JSON and digest embedded verbatim. Open it in a browser; reviewing
 or editing anything in it is optional, and edits save to `overrides.json`
 (`playbook apply-overrides` folds them in). The consuming review application
@@ -62,25 +66,65 @@ judge verdicts (see [examples/nda/README.md](examples/nda/README.md#the-worked-p
 for the exact commands). A faster, bare-bones structural check of the same
 corpus is available via `make smoke-nda`.
 
-Ready for your own agreements? See **[docs/ADOPTING.md](docs/ADOPTING.md)**
-— the path from a messy folder of deals to a playbook the review model can
-use. Not sure how much of that authoring to do? ADOPTING.md's [control
-ladder](docs/ADOPTING.md#how-much-control-do-you-want) lays out the rungs
-from zero-effort to signed hard lines, each with an honest cost.
+## Derive a playbook from your own agreements
+
+The easiest path is [Claude Code](https://claude.com/claude-code) with the
+packaged [`playbook-from-corpus`](.claude/skills/playbook-from-corpus/SKILL.md)
+skill, which ships in this repository (clone it; `pip install` alone does not
+include the skill). From the clone:
+
+```sh
+claude "$(cat docs/prompts/create-playbook.md)"
+```
+
+**What goes in.** Four things, asked as a few multiple-choice questions:
+
+1. **A folder of negotiated agreements** of one type: per deal, the signed
+   copy plus the drafts and redlines exchanged along the way (DOCX, PDF,
+   RTF). See [docs/CORPUS-LAYOUT.md](docs/CORPUS-LAYOUT.md), including what
+   to do if your files are not organized per deal.
+2. **Your standard form**, if you have one (optional; without one the
+   standard is built from your negotiated history).
+3. **The agreement type** (a display name such as "Mutual NDA").
+4. **Which party is "us"**: the skill reads the recitals and offers the
+   names it found.
+
+Claude then drives the pipeline largely unattended, acting as the judge
+for the calls that need judgment. Known counterparty names become
+`Counterparty-N` aliases as files are read in. On a Claude plan, many
+teams need no API billing at all ([docs/PLAN-FIRST.md](docs/PLAN-FIRST.md)).
+
+**What comes out**, in a gitignored output folder:
+
+- `playbook.opf.json`: the playbook, schema-validated, every statement cited;
+- `index.html`: one tabbed page that opens in your browser, with the
+  playbook, the evidence, the Posture and Floor, and an optional review of
+  the model's calls (edits save to `overrides.json`; reviewing is optional);
+- `precedent.jsonl`: one precedent record per line, for search or a vector
+  store;
+- the install steps for [Contract Toaster](#use-your-playbook).
+
+The full adopter's path, with the manual commands behind each step, is
+**[docs/ADOPTING.md](docs/ADOPTING.md)**. Not sure how much authoring to
+do? Its [control ladder](docs/ADOPTING.md#how-much-control-do-you-want)
+lays out the rungs from zero effort to signed hard lines, each with an
+honest cost.
 
 Want to see this run at real scale, not a six-deal fixture? A genuine,
-corpus-derived playbook — 44 real negotiated agreements, 24 clauses, 555
-substantive deviations judged and cited to precedent — is published
-party-anonymous (the publishing party named deliberately; every
+corpus-derived playbook — 44 real negotiated agreements (161 document
+versions), 31 clause types, 883 cited precedent records and 150 refused
+counterparty asks, compiled by engine 2.0.0 — is published
+counterparty-anonymous (the publishing party named deliberately; every
 counterparty pseudonymized as `Counterparty-N`; dates coarsened to
-quarters) at [contract-opf/playbooks](https://github.com/contract-opf/playbooks),
-rendered at <https://contract-opf.github.io/playbooks/>. It's evidence-only
-today (no Posture or Floor yet) — a demonstration of derivation quality,
-not the full control ladder above.
+months) at [contract-opf/playbooks](https://github.com/contract-opf/playbooks),
+rendered at <https://contract-opf.github.io/playbooks/>. It is
+evidence-only (no Posture or Floor): it shows what the derivation produces
+from a real corpus, not the full control ladder.
 
 ## What a playbook knows
 
-OPF 1.0 (document shape `opf_version` "0.6", the one format the engine reads and writes) is **one document with three
+An OPF playbook (specification 2.0; documents carry `opf_version` "0.6",
+the one shape the engine reads and writes) is **one document with three
 sections**, each with a different runtime binding — this is the design
 that makes it safe to point a stochastic model at high-stakes legal work:
 
@@ -147,28 +191,91 @@ L5  compile + assemble    clause types + template our_standard, per-deal precede
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) covers each layer;
 [docs/PLAN-FIRST.md](docs/PLAN-FIRST.md) explains which stages need an
-`ANTHROPIC_API_KEY` and which run on a Claude plan via the packaged
-[`playbook-from-corpus`](.claude/skills/playbook-from-corpus/) Claude Code
-skill — for many teams, **no API billing is required at all**. The whole
-skill path is one command from a clone:
-
-```sh
-claude "$(cat docs/prompts/create-playbook.md)"
-```
-
-That [committed prompt](docs/prompts/create-playbook.md) tells Claude Code
-to treat you as a first-time user: it interviews you (where your files
-are, which party is you, template or not), then drives the pipeline with
-you as the judge.
+`ANTHROPIC_API_KEY` and which run on a Claude plan through the
+[skill path above](#derive-a-playbook-from-your-own-agreements).
 
 Don't have a taxonomy? Ship with the type-neutral
 [`builtin:cuad-base`](spec/taxonomy/cuad-base.yaml) (the genuine CUAD v1
 41 categories, CC-BY-4.0-attributed), the general-commercial supplement,
 or induce one from your own corpus with `playbook induce-taxonomy`.
 
+## Use your playbook
+
+A playbook is meant to be read by a review tool, not only by people.
+
+- **[Contract Toaster](https://github.com/contract-opf/contract-toaster)**
+  is the open-source (Apache-2.0) AI contract reviewer built alongside this
+  engine. It reads any OPF 0.6 playbook, whatever the agreement type, and
+  reviews an incoming agreement against it: the Evidence informs the
+  model, the Posture steers it, and a Floor violation forces the outcome.
+  The result is either an accept or a tracked-changes redline with a
+  footnoted reason for each change. There is no public hosted instance; you
+  run it yourself (its README has a Docker Compose quickstart). To install
+  a playbook, sign in as an administrator, open the **Playbooks** tab,
+  upload `playbook.opf.json` (not `index.html`), and choose **Approve &
+  activate**. `playbook install-steps --file <path>` prints the exact steps
+  for your file.
+- **Any other tool** can consume `playbook.opf.json` directly: it is
+  stable, schema-validated JSON with content-addressed citations. The
+  [bundle boundary](docs/OPF-BUNDLE-BOUNDARY.md) says what a review engine
+  owns and what the playbook owns.
+- **Query the precedent** without loading the whole document:
+  `playbook precedent playbook.opf.json --clause governing_law`, or the
+  `precedent.jsonl` sidecar ([ADOPTING.md](docs/ADOPTING.md#querying-precedent)).
+- **Recompile after each new deal.** A playbook is not a trained model;
+  updating it is re-running the compiler. Caches keep it cheap, and the
+  Posture and Floor you wrote carry over verbatim.
+
+## Share the format, keep your positions
+
+OPF is open so that teams can learn from each other: tools, review
+prompts, taxonomies and lessons about what works with AI in negotiation
+carry over to every playbook in the format. None of that requires anyone
+to publish their playbook.
+
+- **Private by default.** Your playbook is generated in your own
+  environment from your own files, and nothing is published unless you
+  choose to. Treat a compiled playbook as confidential: beyond counterparty
+  names, it shows *your* strategy (what you concede, what you refuse, your
+  hard lines).
+- **Pseudonymization is best-effort.** Configured counterparty names become
+  `Counterparty-N` aliases at ingest, but a name you did not configure can
+  survive. The engine has no command that anonymizes a playbook for public
+  release; the skill's residue check is a first pass, and anything that
+  leaves your organization needs its own review ([SECURITY.md](SECURITY.md)).
+- **Sharing is opt-in.** One real, de-identified playbook is published as
+  an example at [contract-opf/playbooks](https://github.com/contract-opf/playbooks),
+  with its [publication policy](https://github.com/contract-opf/playbooks/blob/main/PLAYBOOK-POLICY.md). If you want to share one, or to compare
+  notes on the format, open an issue or a
+  [spec question](.github/ISSUE_TEMPLATE/spec-question.yml).
+- **Where this could go.** Shared playbooks for common agreement types
+  could let a small team start from the community's experience instead of
+  from zero, and a review tool that holds both parties' playbooks for the
+  same agreement could find where a deal can close faster. Neither exists
+  today; the open format is the prerequisite for both.
+
 ## Installation
 
-Two supported runtimes — pick Docker unless you're developing:
+Three ways to get the `playbook` command:
+
+```sh
+# From PyPI (Python 3.11+; local extraction stack, no OCR)
+pip install playbook-engine
+playbook doctor
+
+# Prebuilt Docker image (docling + OCR); tags carry the leading "v"
+docker pull ghcr.io/contract-opf/playbook-engine:v2.1.0
+docker run --rm -i -v "$CORPUS":/work/corpus:ro -v "$OUT":/work/out \
+  -e ANTHROPIC_API_KEY ghcr.io/contract-opf/playbook-engine:v2.1.0 lint-corpus /work/corpus
+
+# From a clone (needed for the Claude Code skill, the examples and development)
+git clone https://github.com/contract-opf/playbook-engine.git && cd playbook-engine
+```
+
+The PyPI package is the engine and its CLI only; the `playbook-from-corpus`
+skill, the worked examples and the `make` targets below come with a clone.
+From a clone there are two supported runtimes — pick Docker unless you're
+developing:
 
 | Path | Extraction stack | When |
 |---|---|---|
@@ -232,7 +339,7 @@ Two guards run without being asked:
 
 | Path | What's there |
 |---|---|
-| [`docs/OPF-SPEC.md`](docs/OPF-SPEC.md) | The Open Playbook Format standard, v1.0 (the keystone) |
+| [`docs/OPF-SPEC.md`](docs/OPF-SPEC.md) | The Open Playbook Format specification, 2.0 (the keystone) |
 | [`docs/ADOPTING.md`](docs/ADOPTING.md) | The adopter's path: quickstart → your corpus → posture and floor → using the playbook |
 | [`docs/prompts/create-playbook.md`](docs/prompts/create-playbook.md) | The launch prompt for the Claude Code skill path (`claude "$(cat …)"`) |
 | [`docs/PLAN-FIRST.md`](docs/PLAN-FIRST.md) | Running on a Claude plan vs an API key, stage by stage |
@@ -247,23 +354,24 @@ Two guards run without being asked:
 
 ## Status
 
-**Engine 1.0.1; OPF 1.0 (stable).** The engine reads and writes exactly one
-format, `opf_version` 0.6 — the verdict-free per-deal precedent record,
-with what each clause opened with (`opened_with`, `opening_text`; issue #233)
-and when each deal was signed (`signed_on`, with the basis it was read from;
-issue #247), and a `digest_version` 5 digest (held and conceded counts,
-variant provenance, openings not signed as proposed, signing-date spans,
-uncovered clause types; issues #234, #247). The 0.1–0.5 formats, their
-schemas and the digest 2 builder were retired (issues #238, #233): there is no
-installed consumer to stay compatible with, so a 0.1–0.5 document is
-rejected as an unsupported version; git history and
-[contract-opf/opf](https://github.com/contract-opf/opf) keep them. A shape
-or semantic change ships under a new `opf_version` rather than an in-place
-edit (see the spec's §11).
-The engine's full pipeline is exercised end-to-end in CI — currently ~2,600
-tests, all offline. Real-world derivation runs on a private educational-
-affiliation corpus; a synthetic public showcase corpus ships at
-[`examples/nda/`](examples/nda/).
+**Engine 2.1.0; OPF specification 2.0 (stable); documents carry
+`opf_version` "0.6" with a `digest_version` "5" digest.** The two version
+numbers are separate on purpose: the specification and the engine share a
+major version, while `opf_version` names the exact document shape, which is
+frozen once published (spec §11). Consumers key on `opf_version` and
+`digest_version`, never on the engine's version.
+
+The engine reads and writes exactly one shape, 0.6: a verdict-free
+precedent record per deal and clause, with what each clause opened with,
+when each deal was signed, verified absences, and our former standard
+forms. Earlier shapes (0.1–0.5) are retired and rejected as unsupported;
+git history and [contract-opf/opf](https://github.com/contract-opf/opf)
+keep them. The full pipeline is exercised end to end in CI (about 3,300
+tests, all offline). Real-world derivation runs on a private
+educational-affiliation corpus (its de-identified evidence is the
+[public example](https://contract-opf.github.io/playbooks/)); a synthetic
+showcase corpus ships at [`examples/nda/`](examples/nda/). Release notes are
+in [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 

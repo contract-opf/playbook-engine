@@ -191,7 +191,7 @@ Confidence is advisory, not statistical authority. It is a function of precedent
 
 ## 7. Conformance
 
-A **conformant playbook** validates against [`spec/playbook.schema.json`](../spec/playbook.schema.json) and obeys the normative rules in §2.2 and §3.6.
+A **conformant playbook** validates against [`playbook.schema.json`](https://github.com/contract-opf/opf/blob/main/schema/retired/playbook.schema.json) (retired; kept in contract-opf/opf) and obeys the normative rules in §2.2 and §3.6.
 A **conformant producer** emits conformant playbooks and records out-of-scope documents.
 A **conformant consumer** honors provenance (§2.2) and surfaces confidence (§6) and citations (§4).
 

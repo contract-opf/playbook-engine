@@ -92,9 +92,11 @@ You need:
    per agreement, all negotiation versions inside).
 2. A `playbook.config.yaml` referencing your taxonomy YAML and, if available,
    a baseline template.
-3. A designation of which party is "us" — derived automatically from recitals
-   (see "Derive party names automatically"); only the display name and
-   optional baseline template are asked interactively.
+3. A designation of which party is "us" — the candidate names are derived
+   automatically from the recitals (see "Derive party names automatically")
+   and offered as the options of the perspective-party question; the corpus
+   folder, standard form and agreement type are the other questions (see
+   "The standard flow" above).
 
 If the corpus has a nested layout (e.g. CLM export with `Versions/` subfolders),
 run `playbook stage` first — it flattens the tree and writes `hints.yaml` files
@@ -593,13 +595,13 @@ as the LLM, arbitrates the low-confidence parts.
        }
      ],
      "unassigned": [
-       {"path": "MBM-revised-5-15-2023.docx", "reason": "no cluster above threshold (nearest content distance 0.94 to any other file)"}
+       {"path": "draft-JKL-revised.docx", "reason": "no cluster above threshold (nearest content distance 0.94 to any other file)"}
      ],
      "warnings": []
    }
    ```
 
-   After arbitration — the skill read `MBM-revised-5-15-2023.docx` and
+   After arbitration — the skill read `draft-JKL-revised.docx` and
    `Fwd-FWD-LEGALADMIN-redline.docx`, found the same counterparty named in
    both bodies (never trusting the editor-initials filename), and moved the
    unassigned file into `deal-2` with a recorded rationale:
@@ -626,8 +628,8 @@ as the LLM, arbitrates the low-confidence parts.
          "files": [
            {"path": "Fwd-FWD-LEGALADMIN-redline.docx", "proposed_version": 1, "signed": false,
             "evidence": ["fs_mtime:2026-01-22", "signed:none",
-                         "skill_rationale: body text names the same counterparty as MBM-revised-5-15-2023; same deal despite unrelated filenames"]},
-           {"path": "MBM-revised-5-15-2023.docx", "proposed_version": 2, "signed": false,
+                         "skill_rationale: body text names the same counterparty as draft-JKL-revised; same deal despite unrelated filenames"]},
+           {"path": "draft-JKL-revised.docx", "proposed_version": 2, "signed": false,
             "evidence": ["fs_mtime:2026-02-14", "signed:none",
                          "skill_rationale: moved from unassigned — body text matches deal-2's counterparty despite the editor-initials filename"]}
          ]
@@ -1696,7 +1698,7 @@ not an unfinished state. Remind the user what that means downstream too: a
 consuming review application will either refuse until an operator opts in
 (empty Posture) or run with no hard-line enforcement at all (empty Floor) —
 see the consumer notes under Step 7a/7b. A playbook in a retired format
-(OPF 0.1–0.3) is rejected by `playbook validate`; re-project it from its
+(OPF 0.1–0.5) is rejected by `playbook validate`; re-project it from its
 out-dir (`playbook project`). List anything still unresolved — quarantined
 documents you accepted, unknown aliases, a thin `floor.candidates.json` — by
 name in your round summary.

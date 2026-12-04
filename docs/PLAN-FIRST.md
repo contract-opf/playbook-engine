@@ -5,7 +5,7 @@
 first-class way to derive a playbook — not `ANTHROPIC_API_KEY` billing.
 API keys are needed for exactly two things: LLM-first segmentation
 (`llm_segmenter.py` / `llm_segmenter_batch.py`) and the equivalence
-blind-check queue (`playbook judge --check --api`). Neither is headless
+blind-check queue (`playbook judge --check equivalence --api`). Neither is headless
 judging; no stage judges scope, provenance or `vs_standard` from a key
 alone. Everything else in the pipeline —
 including every judgment stage — is either fully deterministic or is

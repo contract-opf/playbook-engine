@@ -10,7 +10,13 @@ changes` heading in the release it ships under.
 
 ## [Unreleased]
 
-### Breaking changes
+## [2.1.0] - 2026-12-04
+
+Launch-readiness release. `opf_version` stays "0.6" and `digest_version` stays
+"5", with no schema or conformance-vector change: every 0.6 playbook that
+validated under 2.0.0 still validates, and a consumer has nothing to change.
+
+### Behavior change (read before upgrading)
 
 - **`posture interview` now refuses to sign Q4 hard lines into the Floor without a signer.** It exits 1 and writes nothing when the interview would sign Q4 lines and no `--signed-by` is given (or answered at the prompt). Scripts that ran it without `--signed-by` must add it. Answering `n` at the sign prompt still saves the Posture without signing the lines (closes #267).
 
@@ -23,10 +29,19 @@ changes` heading in the release it ships under.
 - **The 0.6 conformance manifest's `engine_version` stays `1.0.0`, and now says why.** It is the stamp every vector input carries (`compiler.version`, which is hashed), not the engine's release; moving it would change the frozen hashes. `spec/conformance/README.md` records this and two tests pin it (closes #274).
 - **`lint-corpus` now checks every PDF page for a text layer.** It used to look at the first three pages only, so a partly scanned PDF passed. A PDF with some pages and not all of them textless draws the new warning `DOC_PDF_PARTIAL_TEXT` (naming how many); `DOC_PDF_NO_TEXT` still means no page has text (refs #270, part 1).
 - **`validate` cross-checks interview-attributed Floor lines against the recorded Q4 answer.** A line whose rationale claims the Posture interview, but whose `id` the recorded `sacred_clauses` answer does not promote, draws a non-blocking warning (a later answer dropped it, or the attribution does not belong). It stays binding; `playbook floor retire` drops it (refs #266, part 1 and 3).
+- **Python 3.14 compatibility:** two docstrings in `version_orderer.py` carried an invalid `\w` escape, a `SyntaxWarning` today and an error in a future Python.
+- **The NDA example is re-stamped by engine 2.1.0** (only `compiler.version`, timestamps and the hashes over them change), and its README's reproduction recipe now signs the interview as `Legal Owner`, as the committed file and the CI test do.
+
+### Documentation
+
+- **README rewritten for a first-time reader.** A "Derive a playbook from your own agreements" section up front (the four inputs, one command, the outputs), "Use your playbook" (introduces and links Contract Toaster, with its upload flow), and "Share the format, keep your positions" (private by default, best-effort pseudonymization, opt-in sharing). New PyPI and prebuilt-image install paths; corrected public-example figures; one version story (OPF specification 2.0; documents carry `opf_version` "0.6").
+- **Version and retirement text made consistent** across OPF-SPEC, OPF-BUNDLE-BOUNDARY, ARCHITECTURE, CONTRIBUTING and the skill (0.1–0.5 retired; the stability policy stated per major version).
+- **`playbook judge --check equivalence --api`** replaces an invalid `--check --api` in ADOPTING and PLAN-FIRST; ADOPTING and the skill describe the skill's actual setup questions.
+- **An internal 2026-08 skill audit moved out of `docs/`**; it was never user documentation.
 
 ### Normative rule changes
 
-- **OPF §3.7 item 5 states the Q4 signer rule.** A producer MUST NOT write a Posture-interview Q4 hard line without a named signer (the engine has enforced this since `--signed-by` became required, #267), and a validator SHOULD warn on an interview-attributed Floor line whose `id` the recorded Q4 answer does not promote. The same item documents `floor.x_retired` as the way to drop a line (refs #266).
+- **OPF §3.7 item 5 states the Q4 signer rule.** A producer SHOULD NOT write a Posture-interview Q4 hard line without a named signer (the reference engine refuses, #267; a SHOULD rather than a MUST so that no MUST changes within `opf_version` 0.6, per §11), and a validator SHOULD warn on an interview-attributed Floor line whose `id` the recorded Q4 answer does not promote. The same item documents `floor.x_retired` as the way to drop a line (refs #266).
 
 ## [2.0.0] - 2026-11-03
 

@@ -129,11 +129,12 @@ The LLM-judgment stages run two ways — pick one
 
 1. **Claude plan, no API key** (first-class path): the packaged
    `playbook-from-corpus` Claude Code skill drives the pipeline and acts
-   as the judge interactively. You still write the config above
-   (`agreement_type`, `taxonomy`, `baseline`); the skill fills in
-   `provenance` for you by reading the corpus itself (no interview — see
-   "Derive party names automatically" in the skill), and asks only two
-   quick questions (display name, baseline template).
+   as the judge interactively. It writes the config above for you: it
+   asks a few multiple-choice questions (the corpus folder, your standard
+   form if you have one, the agreement type, and which party is "us",
+   offered from the names it reads in the recitals) and derives the rest,
+   including `provenance` (see "Derive party names automatically" in the
+   skill).
 
    Install [Claude Code](https://claude.com/claude-code), open this
    repository folder in it, and say: *"derive a playbook from my
@@ -144,12 +145,12 @@ The LLM-judgment stages run two ways — pick one
 2. **Stub judges** (default): everything deterministic still
    runs; judgment-dependent fields are conservatively capped and the
    playbook is watermarked `stub_basis_present`. It is a smoke-test
-   artifact: the toaster refuses it, so do not share or install it.
+   artifact: [Contract Toaster](https://github.com/contract-opf/contract-toaster) refuses it, so do not share or install it.
 
 An `ANTHROPIC_API_KEY` does not add a third way. There is no headless
 judging path today: the key only powers LLM segmentation
 (`segmentation.llm`) and the equivalence blind-check queue
-(`playbook judge --check --api`). With a key set, `mine` + `project`
+(`playbook judge --check equivalence --api`). With a key set, `mine` + `project`
 still produce a stub-basis playbook.
 
 ## Stage 2 — Read what it found

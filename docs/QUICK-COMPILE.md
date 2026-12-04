@@ -17,7 +17,7 @@ Turn a folder of contract files into a negotiation playbook — without writing 
    semantically blank (see the banner above). Deviation is not a judgment
    stage by default: every clause gets the deterministic standard check
    (does its text match your template clause?).
-4. **Emits** a validated `playbook.opf.json` you can look at. It is stub-judged, so it is not ready to share or install in the toaster.
+4. **Emits** a validated `playbook.opf.json` you can look at. It is stub-judged, so it is not ready to share or install in [Contract Toaster](https://github.com/contract-opf/contract-toaster).
 
 ---
 
@@ -214,7 +214,7 @@ The engine auto-detects corpus changes (new files, modified files) and re-mines 
 
 ## For LLM judgment stages
 
-The engine ships with **stub judges** that run without LLM access. They produce valid output but do not perform semantic judgment, and the result is watermarked `stub_basis_present` — the toaster refuses it, so it is for looking at, not for sharing or installing (`playbook validate` warns about it):
+The engine ships with **stub judges** that run without LLM access. They produce valid output but do not perform semantic judgment, and the result is watermarked `stub_basis_present` — [Contract Toaster](https://github.com/contract-opf/contract-toaster) refuses it, so it is for looking at, not for sharing or installing (`playbook validate` warns about it):
 
 - Every document is accepted as in-scope.
 - Clause deviations are not judged: each is the deterministic standard

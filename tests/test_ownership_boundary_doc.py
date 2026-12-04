@@ -35,7 +35,7 @@ def test_boundary_doc_has_ownership_headings() -> None:
 
 def test_boundary_doc_states_canonical_format() -> None:
     text = _boundary_text()
-    assert "OPF 1.0" in text
+    assert "specification 2.0" in text
     assert "is the canonical playbook format" in text
     assert "supersedes" in text.lower()
     assert "#115" in text
