@@ -13,3 +13,29 @@ CUAD v1 (Contract Understanding Atticus Dataset), created by The Atticus Project
 (https://www.atticusprojectai.org/cuad), licensed under CC-BY-4.0
 (https://creativecommons.org/licenses/by/4.0/). Derived material appears in
 spec/taxonomy/ and playbook_engine/taxonomy_inductor.py.
+
+--------------------------------------------------------------------------
+
+LICENSING (moved verbatim from the top of LICENSE, which now holds only the
+Apache License text so that GitHub can recognise it)
+
+playbook-engine
+
+Two licenses apply:
+
+1. SOFTWARE (all code, scripts, schemas, and configuration in this repository)
+   is licensed under the Apache License, Version 2.0. A copy is available at
+   https://www.apache.org/licenses/LICENSE-2.0
+
+2. THE OPEN PLAYBOOK FORMAT (OPF) SPECIFICATION TEXT (docs/OPF-SPEC.md — the
+   current specification — docs/OPF-SPEC-v0.1.md, and any file explicitly
+   marked as specification text) is additionally licensed under the Creative
+   Commons Attribution 4.0 International License (CC-BY-4.0),
+   https://creativecommons.org/licenses/by/4.0/ , so the standard may be freely
+   adopted, implemented, and adapted with attribution.
+
+This repository incorporates and derives from third-party material that
+requires attribution beyond the terms above. See the NOTICE file for
+required attributions (Apache License, Version 2.0 §4(d)).
+
+Copyright (c) 2026 Athletes' Performance, Inc.

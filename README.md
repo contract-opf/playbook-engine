@@ -385,4 +385,5 @@ material reporting: [SECURITY.md](SECURITY.md).
 Code: Apache-2.0. The OPF specification text: CC-BY-4.0, so the standard
 can be freely adopted and adapted. Taxonomy data derives from
 [CUAD](https://www.atticusprojectai.org/cuad) (The Atticus Project),
-CC-BY-4.0 — see [NOTICE](NOTICE).
+CC-BY-4.0. [NOTICE](NOTICE) lists which files each licence covers and the
+required attributions.
