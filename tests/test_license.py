@@ -4,7 +4,8 @@ Verifies:
   - The Apache License, Version 2.0 body is vendored verbatim into LICENSE
     (not just referenced by URL).
   - The old "to be vendored" placeholder is gone.
-  - The existing CC-BY grant note for OPF spec text is preserved.
+  - The CC-BY grant note for OPF spec text is preserved, in NOTICE (moved out
+    of LICENSE so GitHub recognises LICENSE as plain Apache-2.0).
 
 Schema `$id` conformance (canonical https:// URLs, restored by issue #160
 superseding #148's interim repo-relative decision) is covered by
@@ -17,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 LICENSE_PATH = ROOT / "LICENSE"
+NOTICE_PATH = ROOT / "NOTICE"
 
 # The canonical Apache License 2.0 body (TERMS AND CONDITIONS FOR USE,
 # REPRODUCTION, AND DISTRIBUTION, Sections 1-9), as published at
@@ -54,7 +56,7 @@ def test_vendored_placeholder_is_gone() -> None:
 
 
 def test_cc_by_grant_note_preserved() -> None:
-    text = _license_text()
+    text = NOTICE_PATH.read_text(encoding="utf-8")
     assert "CC-BY-4.0" in text
     assert "creativecommons.org/licenses/by/4.0" in text
     assert "OPEN PLAYBOOK FORMAT (OPF) SPECIFICATION TEXT" in text
@@ -65,3 +67,8 @@ def test_opf_v02_spec_has_cc_by_marker() -> None:
     spec_path = ROOT / "docs" / "OPF-SPEC.md"
     text = spec_path.read_text(encoding="utf-8")
     assert "CC-BY-4.0" in text
+
+
+def test_license_is_plain_apache_text() -> None:
+    """LICENSE starts with the Apache header, so GitHub's detector recognises it."""
+    assert _license_text().lstrip("\n").startswith("Apache License".rjust(47))
