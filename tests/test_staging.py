@@ -204,6 +204,29 @@ class TestStageFlat:
         hints = _read_hints(tmp_path / "out" / "deal-a" / "hints.yaml")
         assert hints.get("signed_version") == "02__v2_signed_final"
 
+    def test_signed_copy_seeded_last_even_when_its_name_sorts_first(self, tmp_path: Path) -> None:
+        """The bare-name seed put ``NDA_<party>_EXECUTED.pdf`` first because
+        "N" sorts before the counterparty name; a detected signed copy must
+        always be seeded last (see filename_order.py)."""
+        src = tmp_path / "src"
+        (src / "deal-a").mkdir(parents=True)
+        _write_rtf(src / "deal-a" / "Zeta form.rtf")
+        _write_rtf(src / "deal-a" / "Zeta reply v2.rtf")
+        (src / "deal-a" / "NDA_Zeta_EXECUTED.pdf").write_bytes(b"%PDF-1.4 stub")
+        stage(src, tmp_path / "out")
+        hints = _read_hints(tmp_path / "out" / "deal-a" / "hints.yaml")
+        assert hints["order"][-1] == "03__NDA_Zeta_EXECUTED"
+        assert hints["signed_version"] == "03__NDA_Zeta_EXECUTED"
+
+    def test_order_uses_date_in_file_name(self, tmp_path: Path) -> None:
+        src = tmp_path / "src"
+        (src / "deal-a").mkdir(parents=True)
+        _write_rtf(src / "deal-a" / "comments 2-1-24.rtf")
+        _write_rtf(src / "deal-a" / "draft 1-15-24.rtf")
+        stage(src, tmp_path / "out")
+        hints = _read_hints(tmp_path / "out" / "deal-a" / "hints.yaml")
+        assert hints["order"] == ["01__draft 1-15-24", "02__comments 2-1-24"]
+
     def test_result_counts(self, tmp_path: Path) -> None:
         src = tmp_path / "src"
         (src / "deal-a").mkdir(parents=True)
@@ -342,6 +365,17 @@ class TestStageCLMNested:
         assert hints.get("signed_version") is not None
         assert "EXECUTED_deal-a" in hints["signed_version"]
 
+    def test_signed_named_file_in_versions_seeded_last(self, tmp_path: Path) -> None:
+        src = tmp_path / "src"
+        (src / "deal-a" / "Versions").mkdir(parents=True)
+        _write_rtf(src / "deal-a" / "Versions" / "Zeta form.rtf")
+        (src / "deal-a" / "Versions" / "NDA_Zeta_EXECUTED.pdf").write_bytes(b"%PDF-1.4 stub")
+        _write_rtf(src / "deal-a" / "Versions" / "Zeta reply v2.rtf")
+        stage(src, tmp_path / "out")
+        hints = _read_hints(tmp_path / "out" / "deal-a" / "hints.yaml")
+        assert hints["order"][-1] == "03__NDA_Zeta_EXECUTED"
+        assert hints["signed_version"] == "03__NDA_Zeta_EXECUTED"
+
     def test_hints_order_includes_all_versions(self, tmp_path: Path) -> None:
         src = tmp_path / "src"
         (src / "deal-a" / "Versions").mkdir(parents=True)
@@ -387,6 +421,21 @@ class TestStageCLMNested:
         assert result.layout == "clm_nested"
         hints = _read_hints(tmp_path / "out" / "deal-a" / "hints.yaml")
         assert hints["order"] == ["01__draft-1", "02__draft-2", "03__draft-10"]
+
+    def test_no_versions_subfolder_executed_pdf_staged_once(self, tmp_path: Path) -> None:
+        """In the no-``Versions/`` fallback, a top-level ``EXECUTED_*.pdf`` was
+        listed as a version *and* appended by the EXECUTED sweep, so it was
+        staged twice."""
+        src = tmp_path / "src"
+        (src / "deal-a").mkdir(parents=True)
+        _write_rtf(src / "deal-a" / "v1.rtf")
+        (src / "deal-a" / "EXECUTED_deal-a.pdf").write_bytes(b"%PDF-1.4 stub")
+        (src / "deal-b" / "Versions").mkdir(parents=True)
+        _write_rtf(src / "deal-b" / "Versions" / "v1.rtf")
+        stage(src, tmp_path / "out")
+        hints = _read_hints(tmp_path / "out" / "deal-a" / "hints.yaml")
+        assert hints["order"] == ["01__v1", "02__EXECUTED_deal-a"]
+        assert hints["signed_version"] == "02__EXECUTED_deal-a"
 
     def test_executed_pdf_sweep_uses_natural_sort_not_lexicographic(self, tmp_path: Path) -> None:
         """Issue #37: the top-level EXECUTED_*.pdf sweep in ``_stage_clm_nested``
