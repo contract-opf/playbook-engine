@@ -22,7 +22,7 @@ corpus/
 Rules:
 - **One folder per agreement.** All versions of the same negotiation go together. Different agreements go in different folders.
 - **Any common format works** — `.docx`, `.pdf`, `.rtf`. Mixed formats in one folder are fine (drafts as Word, signed copy as PDF is typical).
-- **Filenames don't matter.** Name them anything. The engine does not trust filenames to decide order, status, or scope.
+- **Filenames don't matter.** Name them anything. The engine does not trust filenames to decide order, status, or scope. (`playbook stage` reads dates and version numbers in names only to *seed* the order; see [Order seeded by `playbook stage`](#order-seeded-by-playbook-stage).)
 - **Include the signed copy if you have one.** It is the strongest signal (what actually became binding). A folder with no signed copy still works; it's treated as an in-progress trail.
 - **Throw in everything, even off-topic documents — via the judge workflow.** Every document always gets a scope decision logged to `scope.json` with a rationale; a document is never silently dropped. But substantive out-of-scope detection (e.g. flagging a stray data-sharing agreement as not this agreement type) requires a real scope judge: run `playbook judge` (queues an unreviewed document's scope for a verdict rather than assuming one) and `playbook judge-apply` before `playbook mine`/`project` — see `playbook judge --help`. Without that workflow, `mine`'s built-in scope check (without a verdict store) is a stub that accepts every non-trivial document as in-scope at confidence 0.5 rather than excluding anything — pre-clean off-topic documents yourself if you're not running the judge workflow.
 
@@ -40,6 +40,20 @@ provenance: our_paper                # or counterparty_paper
 - `order` only **seeds** the version-ordering inference — it is used to help resolve ties, but never overrides strong content evidence when the two conflict.
 
 An unrecognized filename in `signed_version` or `order` (one that doesn't match a discovered version) produces a warning and is ignored rather than silently accepted.
+
+### Order seeded by `playbook stage`
+
+For a folder-per-agreement export (`<agreement>/<files>`, or a CLM export with a `Versions/` subfolder), `playbook stage` writes each agreement's `hints.yaml` for you. The files are numbered `01__`, `02__`, ... in the `order` it seeds, which it works out from what the file system offers:
+
+1. **The signed copy goes last.** A file whose name says it is signed or executed (as a whole word, and not "unsigned", "draft", "to be signed" and the like) is always placed after every other file and named as `signed_version`. A CLM export's top-level `EXECUTED_*.pdf` is placed after everything in `Versions/`.
+2. **A date in the file name**, with a year: `3-14-24`, `10.16.26`, `2026-10-16`, `20261016`, `14 March 2024`, `Mar 14, 2024`. Numeric dates are read month first unless that is impossible (`14-3-24` is 14 March). A month and day with no year (`4-20`) is ignored as too ambiguous. If a name has several dates, the latest counts.
+3. **A version number in the file name**: `v2`, `R3`, `rev 4`, `version 5`, `draft-2`, `round 3`. If a name has several, the last counts.
+4. **The file's modification time**, to the whole second.
+5. **The name itself**, sorted naturally (`draft-2` before `draft-10`).
+
+Names in one folder rarely all carry the same signal, so two files are compared on the first of 2–5 that both of them have and that differs between them, and each file is ranked by how many others it comes before. The result is the same whichever order the directory lists the files in.
+
+This is only a seed: the content-based ordering still decides, and a manifest export (`manifest.jsonl`) uses the CLM's own version numbers instead. Copying an export with a tool that resets modification times (plain `cp` without `-p`, some zip tools) loses signal 4, so prefer the CLM's own download, or check the staged `order` before mining.
 
 ## Config: defining the agreement type
 

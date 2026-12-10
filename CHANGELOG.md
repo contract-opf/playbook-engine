@@ -10,6 +10,11 @@ changes` heading in the release it ships under.
 
 ## [Unreleased]
 
+### Maintenance
+
+- **`playbook stage` seeds version order from more than the bare file name.** For folder-per-agreement and CLM `Versions/` exports it ordered each agreement's files by name alone, so on CLM-style names the executed copy (`NDA_<party>_EXECUTED.pdf`) often sorted *first*: on a 50-deal synthetic export the seed matched the true order in 11 deals and put the signed PDF first in 22. The file with a signed cue in its name now always goes last, and the rest are ordered by a date in the name, then a version token (`v2`, `R3`), then modification time, then natural sort, compared pairwise so mixed naming still works. On the same export the seed now matches all 50 deals, and 30 of 50 from names alone with every modification time flattened. `order` still only seeds the content-based ordering; see `docs/CORPUS-LAYOUT.md`.
+- **`playbook stage` no longer stages a CLM deal's `EXECUTED_*.pdf` twice when the deal folder has no `Versions/` subfolder.** The fallback listed it as a version and the executed-copy sweep appended it again.
+
 ## [2.1.0] - 2026-12-04
 
 Launch-readiness release. `opf_version` stays "0.6" and `digest_version` stays

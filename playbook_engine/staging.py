@@ -44,11 +44,12 @@ import os
 import re
 import shutil
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
-from playbook_engine.natural_sort import natural_sort_key
+from playbook_engine.filename_order import seed_version_order
 
 _SUPPORTED = frozenset({".rtf", ".docx", ".pdf"})
 
@@ -394,6 +395,17 @@ def _write_hints(dest: Path, order: list[str], signed: str | None) -> None:
     (dest / "hints.yaml").write_text(lines, encoding="utf-8")
 
 
+def _seed_order(paths: Iterable[Path]) -> list[Path]:
+    """Seed order for one agreement's version files (``hints.yaml`` ``order``).
+
+    The file with a signed cue in its name (``_looks_signed``) goes last; the
+    rest are ordered by date in the name, then version token, then mtime, then
+    natural sort — see :mod:`playbook_engine.filename_order`. Advisory only:
+    ``order`` seeds the content-based ordering inference, it never decides it.
+    """
+    return seed_version_order(paths, is_signed=lambda p: _looks_signed(p.stem))
+
+
 def _stage_flat(
     src_dir: Path, out_dir: Path, *, layout: LayoutKind, copy_files: bool = True
 ) -> StagingResult:
@@ -404,9 +416,8 @@ def _stage_flat(
     for doc_dir in sorted(
         d for d in src_dir.iterdir() if d.is_dir() and not d.name.startswith(".")
     ):
-        version_files = sorted(
-            (p for p in doc_dir.iterdir() if p.is_file() and p.suffix.lower() in _SUPPORTED),
-            key=lambda p: (natural_sort_key(p.stem), p.name),
+        version_files = _seed_order(
+            p for p in doc_dir.iterdir() if p.is_file() and p.suffix.lower() in _SUPPORTED
         )
         if not version_files:
             continue
@@ -450,19 +461,19 @@ def _stage_clm_nested(
     ):
         versions_dir = doc_dir / "Versions"
         if not versions_dir.is_dir():
-            # Fall back: treat as flat agreement folder.
-            version_files = sorted(
-                (p for p in doc_dir.iterdir() if p.is_file() and p.suffix.lower() in _SUPPORTED),
-                key=lambda p: (natural_sort_key(p.stem), p.name),
+            # Fall back: treat as flat agreement folder. Top-level EXECUTED_*.pdf
+            # files are left to the sweep below, which appends them last —
+            # listing them here too would stage each one twice.
+            version_files = _seed_order(
+                p
+                for p in doc_dir.iterdir()
+                if p.is_file()
+                and p.suffix.lower() in _SUPPORTED
+                and not (p.name.startswith("EXECUTED_") and p.suffix.lower() == ".pdf")
             )
         else:
-            version_files = sorted(
-                (
-                    p
-                    for p in versions_dir.iterdir()
-                    if p.is_file() and p.suffix.lower() in _SUPPORTED
-                ),
-                key=lambda p: (natural_sort_key(p.stem), p.name),
+            version_files = _seed_order(
+                p for p in versions_dir.iterdir() if p.is_file() and p.suffix.lower() in _SUPPORTED
             )
 
         if not version_files:
@@ -480,13 +491,10 @@ def _stage_clm_nested(
             staged += 1
 
         # Check for top-level EXECUTED_*.pdf (signed copy outside Versions/)
-        executed_files = sorted(
-            (
-                p
-                for p in doc_dir.iterdir()
-                if p.is_file() and p.name.startswith("EXECUTED_") and p.suffix.lower() == ".pdf"
-            ),
-            key=lambda p: (natural_sort_key(p.stem), p.name),
+        executed_files = seed_version_order(
+            p
+            for p in doc_dir.iterdir()
+            if p.is_file() and p.name.startswith("EXECUTED_") and p.suffix.lower() == ".pdf"
         )
         for exec_src in executed_files:
             n = len(order) + 1
