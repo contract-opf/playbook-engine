@@ -1213,9 +1213,9 @@ _REMOVED_CLAUSE_V1_BODY = (
 # merely lands at the same path number once Insurance is gone -- exactly the
 # renumbering-collision setup issue #65 describes. Its heading only
 # partially overlaps the "Confidentiality" taxonomy label (Jaccard 0.5,
-# below auto_classify_threshold), giving it a deterministic confidence
-# (0.5) distinct from Insurance's exact-match 1.0, so a wrong lookup is
-# unambiguously observable.
+# below auto_classify_threshold), so it goes to the judge, and the default
+# no-key judge leaves it unclassified at confidence 0.0 -- distinct from
+# Insurance's exact-match 1.0, so a wrong lookup is unambiguously observable.
 _REMOVED_CLAUSE_V2_BODY = (
     r"1. Indemnification\par "
     r"Alpha Corp shall indemnify Beta University against third-party claims "
@@ -1255,14 +1255,15 @@ def test_removed_clause_confidence_not_borrowed_from_signed_version(
     v1's clause path "2" ("Insurance", heading exact-matches the taxonomy
     label -> confidence 1.0) is entirely absent from v2 (removed, not just
     modified). v2's clause path "2" ("Confidentiality Requirements", a
-    partial heading match -> confidence 0.5) is a different, unrelated
+    partial heading match the no-key judge leaves unclassified -> confidence
+    0.0) is a different, unrelated
     clause that merely lands at the same path number after renumbering.
 
     Before the fix, the confidence map (``cls_conf_by_path``) was built
     ONLY from the signed version's (v2) classified clauses, so looking up
     the removed clause's before-path "2" found v2's Confidentiality
     classification instead of v1's own Insurance classification — silently
-    attaching confidence 0.5 to the Insurance observation instead of its
+    attaching v2's confidence to the Insurance observation instead of its
     real 1.0.
 
     Issue #216: the removed clause's outcome is decided by the ORIGIN of its
@@ -1350,7 +1351,7 @@ def test_removed_clause_confidence_not_borrowed_from_signed_version(
     assert len(signed_path_2) == 1, (
         f"expected exactly one observation citing v2 clause_path 2; got {signed_path_2}"
     )
-    assert signed_path_2[0]["confidence"] == 0.5, (
+    assert signed_path_2[0]["confidence"] == 0.0, (
         "the signed version's own clause at path 2 must keep its own "
         f"confidence; got {signed_path_2[0]['confidence']!r}"
     )

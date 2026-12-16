@@ -10,6 +10,17 @@ changes` heading in the release it ships under.
 
 ## [Unreleased]
 
+### Behavior change (read before upgrading)
+
+- **A headed clause whose heading resembles no taxonomy label now goes to the classification judge instead of being dropped.**
+  - **What went wrong:** below `classification.ambiguity_threshold` (default 0.70), the classifier marked such a clause `unclassified` without any judge reading it. Unless its text happened to match our standard's own clause, it was missing from the playbook with no warning. The worst case is a clause type our form never carries: a refused "Residual Knowledge" clause scored 0 against the label "Residuals" and vanished from a 50-deal synthetic NDA corpus where it had been struck in 8 of 8 deals. Common form headings ("Survival", "Venue", "Counterparts", "Trade Secrets") were lost the same way, including from our own template.
+  - **What happens now:**
+    - A below-threshold headed node with body text beyond its heading is asked of the judge, with no hint.
+    - A bare heading stays `unclassified`.
+    - Nodes the not-a-clause filter recognises are still never asked.
+    - Heading and label words are now compared in a light singular form, so "Residual" matches "Residuals" and "Notice" matches "Notices".
+  - **What to expect after upgrading:** the first `judge` run after an upgrade queues more `classify` items, once. Stored verdicts replay, and the stage cache is busted by a new classifier version in its key. `ambiguity_threshold` now only decides whether the judge gets a hint. Lowering it is no longer needed to stop clauses disappearing.
+
 ### Maintenance
 
 - **`playbook stage` seeds version order from more than the bare file name.** For folder-per-agreement and CLM `Versions/` exports it ordered each agreement's files by name alone, so on CLM-style names the executed copy (`NDA_<party>_EXECUTED.pdf`) often sorted *first*: on a 50-deal synthetic export the seed matched the true order in 11 deals and put the signed PDF first in 22. The file with a signed cue in its name now always goes last, and the rest are ordered by a date in the name, then a version token (`v2`, `R3`), then modification time, then natural sort, compared pairwise so mixed naming still works. On the same export the seed now matches all 50 deals, and 30 of 50 from names alone with every modification time flattened. `order` still only seeds the content-based ordering; see `docs/CORPUS-LAYOUT.md`.

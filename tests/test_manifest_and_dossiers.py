@@ -1363,7 +1363,7 @@ def test_nda_example_manifest_and_dossiers() -> None:
     assert doc["manifest"] == build_manifest(doc)
     # One dossier per clause, every one within the ceiling and at most two excerpts.
     assert set(doc["dossiers"]) == {c["id"] for c in doc["evidence"]["clauses"]}
-    assert len(doc["dossiers"]) == 26
+    assert len(doc["dossiers"]) == 29
     for clause_id, dossier in doc["dossiers"].items():
         assert (
             dossier_tokens(dossier) <= dossier_budget(dossier_standard_text(dossier))

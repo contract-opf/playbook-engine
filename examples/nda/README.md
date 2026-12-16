@@ -43,7 +43,7 @@ precedent.jsonl          -- the sidecar `playbook project` writes beside
 
 `playbook.opf.json` is committed as an **OPF 0.6** document (`opf_version`
 "0.6", issues #223, #233 and #247): the verdict-free per-deal precedent record with a
-`digest_version` "5" digest. 26 clauses across all six deals, 128
+`digest_version` "5" digest. 29 clauses across all six deals, 155
 `evidence.precedent` records, one per (deal, clause): what each deal signed, whether
 that is our standard language (`standard` — an exact match after
 normalization, never a judged verdict), what the clause opened with
@@ -78,7 +78,7 @@ now one row each. Five were edited in the first round: governing law in
 `beta-industries` (Delaware to New York); confidentiality of discussions
 and breach notice in `gamma-holdings`; the `epsilon-systems` first draft's
 compelled-disclosure clause, which lacked the notice proviso the later
-drafts add; and the `zeta-diagnostics` first draft's unclassified
+drafts add; and the `zeta-diagnostics` first draft's
 exclusions paragraph (Jaccard 0.79 to the second draft's copy). The sixth
 is `beta-industries`' survival period: three years, then five, then three
 again. The removed/added pair had turned the opening text into a fabricated
@@ -99,18 +99,20 @@ It splits into removed + added, and the removed text is counted as
 `survives_in_terminal`.
 
 **How each distinct text compares with our standard (issues #240, #243).** Every
-non-standard text the record carries (24 distinct signed texts, 3 distinct
-non-standard openings, 1 distinct refused ask: 27 in all) has a `vs_standard`
+non-standard text the record carries (32 distinct signed texts, 4 distinct
+non-standard openings, 2 distinct refused asks: 37 in all) has a `vs_standard`
 judgment made once against the standard form, part by part, and shared by
 every deal that carries the same words. Each of this form's clauses is one
 template passage, so each standard is one part; the judgment says how the
 text compares with it and what it adds, and the label is derived from that:
-7 equivalent (for example the four parties clauses that only fill the
-counterparty name into the template's placeholder), 3 more protective, 16
-less protective (including a governing law or venue other than our chosen
-Delaware), and 1 mixed (a notice deadline of five business days instead of
-"promptly", less protective, that must now be in writing, an addition that is
-more protective). The canned verdicts are `basis: "agent"` with `check: null`:
+11 equivalent (for example the six parties clauses that only fill in the
+party names and keep the exchange mutual), 5 more protective, 19 less
+protective (including a governing law or venue other than our chosen
+Delaware, and the counterparty's refused residuals ask), and 2 mixed (a notice
+deadline of five business days instead of "promptly", less protective, that
+must now be in writing, an addition that is more protective; and a
+counterparty form that narrows disclosure to employees but drops the
+recipient's responsibility for them). The canned verdicts are `basis: "agent"` with `check: null`:
 this fully offline example runs no independent check, which is what a
 real run adds with `playbook judge --check equivalence`. An exact match with
 the standard (`standard: true`) is never labelled, and `vs_standard` is
@@ -128,14 +130,12 @@ Delaware standard in both (`n_from_standard` 2), while the California variant
 signed unchanged (`n_unchanged` 2, `n_from_standard` 0). Limitation of
 liability lists the $50,000-cap opening as one entry across its three deals
 (`n_struck` 1, for `theta-logistics`), compelled disclosure lists
-`epsilon-systems`' first draft (`n_to_standard` 1), and the three taxonomy
-entries with no precedent (`data_protection_personal_data`,
-`non_solicitation_employees`, `trade_secret_carve_out`) are named in
-`uncovered_clause_types`. The seven texts judged equivalent to our standard
-collapse into one entry per clause (four entries; the four parties clauses
-become one). Digest 5 adds the signing months: every clause, signed
+`epsilon-systems`' first draft (`n_to_standard` 1) and the counterparty forms'
+notice-free opening, and `uncovered_clause_types` is empty: every taxonomy
+entry has precedent. The texts judged equivalent to our standard collapse into
+one entry per clause (the six parties clauses become one). Digest 5 adds the signing months: every clause, signed
 variant and refused ask carries `first_signed` / `last_signed` (see below).
-The digest is about 9,600 tokens (chars/4; digest 4 was about 9,100), well
+The digest is about 13,000 tokens (chars/4 of its canonical form), well
 under the 40,000-token budget.
 
 **When each deal was signed (issue #247).** `corpus.documents[].signed_on`
@@ -160,8 +160,8 @@ and `fallback_language`; the hand-signed liability line names
 too. None states `x_required_presence`, `x_condition` or `x_permissible_proof`,
 so none demands presence and all are judged (`playbook floor sign` takes
 `--requires-presence`, `--condition` and `--proof` for a rule the signer wants
-machine-checkable, and such a rule must name its clause with `--clause`). `dossiers` holds one dossier per clause: 26, the largest 615
-tokens and the median about 153, none near its 1,000-token budget, so none
+machine-checkable, and such a rule must name its clause with `--clause`). `dossiers` holds one dossier per clause: 29, the largest 864
+tokens and the median about 280, none over its 1,000-token budget, so none
 drops an excerpt and no text is cut. Governing
 law shows the excerpt order: first the concession on record (`beta-industries`
 opened with our Delaware standard and signed the New York variant), then the
@@ -188,28 +188,34 @@ engine cannot say whose language the cap was. It is the third deal behind the
 "3 of 6" in the Floor rationale, and `n_deals` for the clause goes from 2 to
 3. The other three are exclusions in `theta-logistics` and `zeta-diagnostics`
 (the signed copy added an independent-development exception) and the survival
-period in `theta-logistics` (five years, signed at three); all three clauses
-only became classified through #235. Every other record has an
+period in `theta-logistics` (five years, signed at three); all three are
+clauses of the counterparty's own form (below). Every other record has an
 `opened_with` and a null `opening_text`.
 
-**What the counterparty-paper deals contribute (issue #235).** `theta-logistics`
-and `zeta-diagnostics` use their own headings ("Exceptions", "Protection",
-"Required Disclosure", ...), so the heading paths leave fifteen clauses in
-each unclassified. L3's keyless content-similarity fallback
-(`content_similarity`, see `clause_classifier`) compares each such clause with
-our standard form's own text per clause type and assigns it only when the best
-match scores at least 0.25 AND at least twice the runner-up. Seven clauses in
-each deal clear that bar: exclusions, standard of care, compelled disclosure,
-survival, injunctive relief, venue and entire agreement. Each of those seven
-types now has `n_deals` 6 (it was 4) and 14 more precedent records between
-the two deals. The weak cases stay unclassified: the DocuSign envelope line
-and "Confidential Information means ..." (0.11) are not guessed, and the
-near-ties (permitted disclosure to representatives, 0.30 vs 0.17) are
-rejected by the margin. On our own paper nothing changes: the personal-data
-clause, beta's two non-solicits and the DocuSign line stay unclassified, and
-every record that existed before is byte-identical. The basis is a compiler
-heuristic at a confidence below 0.70, never a verified verdict; `playbook mine`
-prints the coverage by basis, and paper side plays no part in it.
+**What the counterparty-paper deals contribute.** `theta-logistics` and
+`zeta-diagnostics` use their own headings ("Exceptions", "Protection",
+"Required Disclosure", "Venue", ...), which resemble no taxonomy label closely
+enough for the heading fast path. A headed clause with body text is never
+dropped for that: it goes to the classification judge with no hint, and the
+canned verdicts classify every such clause in both deals (definition,
+exclusions, use, care, disclosure to personnel, compelled disclosure,
+survival, return, no license, equitable relief, no commitment, venue, entire
+agreement, and the opening recital). Our own form's "Trade Secrets", "No
+Residual Rights" and "Data Protection" headings and beta's two "Non-Solicitation"
+drafts reach the judge the same way, so trade-secret carve-out, data protection
+and non-solicitation are evidenced clause types here rather than
+`uncovered_clause_types`, and the counterparty's refused residuals ask is
+measured against our no-residuals clause. `playbook mine` prints the coverage
+by basis: in this judged derivation every clause is classified.
+
+Without a judge (the bare stub-judge run below), these clauses fall to L3's
+keyless content-similarity fallback (`content_similarity`, issue #235, see
+`clause_classifier`): it compares each clause with our standard form's own text
+per clause type and assigns it only when the best match scores at least 0.25
+AND at least twice the runner-up, at a confidence below 0.70, never a verified
+verdict. Seven clauses in each counterparty deal clear that bar (exclusions,
+standard of care, compelled disclosure, survival, injunctive relief, venue and
+entire agreement); the weak cases and the near-ties stay unclassified.
 
 **It is reproducible from the committed inputs above, with no
 `ANTHROPIC_API_KEY`:**
@@ -302,10 +308,13 @@ diffs the result against the committed `playbook.opf.json`.
 `evidence.absence` records, for every signed deal and clause type with no signed
 text, whether the clause is verified absent from the signed copy (no passage of it
 resembles the clause) or possibly present (`digest.clauses[]`
-`n_signed_without_verified` / `n_signed_without_possible`). Of the 30 such pairs
-here, 5 are verified absent (limitation of liability from three of our-paper deals
-and export control from the two counterparty-paper deals) and 25 possibly present:
-most are clauses of a counterparty-paper deal that are unclassified or filed under a
-neighbouring clause (the hard cases above), so a missed classification is never
-read as an absence. The canned verdicts answer the 5 `absence_check` items
-(all sampled absences, since there are 40 or fewer) with `absent: true`.
+`n_signed_without_verified` / `n_signed_without_possible`). Of the 22 such pairs
+here, 11 are verified absent (non-solicitation from all six signed copies,
+limitation of liability from three of our-paper deals and export control from the
+two counterparty-paper deals) and 11 possibly present: clauses our form carries
+that a counterparty-paper deal does not (confidentiality of the discussions, breach
+notice, data protection, residuals, trade secrets), where the counterparty's form
+has a neighbouring clause the guard will not rule out, plus one limitation of
+liability. A missed classification is never read as an absence. The canned
+verdicts answer the 11 `absence_check` items (all sampled absences, since there
+are 40 or fewer) with `absent: true`.

@@ -14,8 +14,12 @@ Slow path (LLM — injected ``ClassificationJudge``):
   Clauses whose headings fall in the ambiguity band
   ``[AMBIGUITY_THRESHOLD, AUTO_CLASSIFY_THRESHOLD)`` = ``[0.70, 0.85)`` are
   batched and passed to the injected judge along with a ``ClassificationHint``
-  carrying the fast-path's best match.  Text-only (heading-less) nodes are
-  also sent to the judge (without a hint).  In tests a deterministic
+  carrying the fast-path's best match.  Text-only (heading-less) nodes, and
+  headed nodes below ``AMBIGUITY_THRESHOLD`` that carry body text beyond their
+  heading, are also sent to the judge (without a hint): a heading that
+  resembles no label is no evidence that the text states no clause.  Heading
+  and label words are compared in a light singular form (``_singular``), so a
+  plural on one side does not zero the score.  In tests a deterministic
   ``MockClassificationJudge`` is substituted.
 
 If the judge raises (LLM timeout, parse error, refusal), affected clauses are
@@ -62,8 +66,10 @@ from the taxonomy, so editing it re-asks exactly these nodes and nothing else).
   ``"heading_similarity"`` — Jaccard ≥ ``AUTO_CLASSIFY_THRESHOLD``.
   ``"judge"``              — delegated to the injected judge.
   ``"judge_error"``        — judge raised; node recorded as unclassified.
-  ``"unclassified"``       — no heading/text, or Jaccard < ``AMBIGUITY_THRESHOLD``
-                             (below gate); cannot classify without the judge.
+  ``"unclassified"``       — no heading/text, a below-``AMBIGUITY_THRESHOLD``
+                             heading with no body text beyond it, a node the
+                             not-a-clause predicate kept from the judge, or a
+                             judge's null answer.
   ``"inherited"``          — a heading-less child given its classified
                              parent's taxonomy_id (issue #222), at a confidence
                              capped at ``INHERITED_CONFIDENCE_CAP``.
@@ -134,7 +140,10 @@ class ClassificationHint:
 # ---------------------------------------------------------------------------
 
 AMBIGUITY_THRESHOLD: float = 0.70
-"""Confidence below which a classification is considered uncertain."""
+"""Confidence below which a classification is considered uncertain. On the
+heading fast path it is also the floor for the hint: a node whose best heading
+match is below it goes to the judge with no hint (a node with no body text
+beyond its heading stays unclassified)."""
 
 AUTO_CLASSIFY_THRESHOLD: float = 0.85
 """Minimum token-Jaccard similarity between a clause heading and a taxonomy
@@ -169,6 +178,13 @@ CONTENT_CONFIDENCE_CAP: float = 0.5
 (issue #235): ``min(best_score, 0.5)`` — below ``AMBIGUITY_THRESHOLD``, so a
 content assignment never reads as a verified judge verdict (same rule as
 ``"llm_segmenter"``, issue #86, and ``INHERITED_CONFIDENCE_CAP``)."""
+
+CLASSIFIER_VERSION: int = 2
+"""Bump on any change to how :func:`classify_tree` assigns or escalates a node
+for identical input. The pipeline's per-document stage cache keys on it, so a
+warm cache never replays classifications made under the old rules. 2: heading
+tokens compared in singular form, and a below-threshold headed node with body
+text goes to the judge instead of being auto-unclassified."""
 
 _BASIS_VALUES = frozenset(
     {
@@ -398,9 +414,11 @@ def classify_tree(
                                  ambiguous clauses.
         ambiguity_threshold:     Producer-configurable (issue #168,
                                  config.classification.ambiguity_threshold) —
-                                 below this Jaccard similarity a clause is
-                                 auto-unclassified rather than escalated to
-                                 the judge. Defaults to ``AMBIGUITY_THRESHOLD``.
+                                 below this Jaccard similarity the judge is
+                                 asked with no hint (the best match is too
+                                 weak to steer it); a node with no body text
+                                 beyond its heading stays unclassified.
+                                 Defaults to ``AMBIGUITY_THRESHOLD``.
         auto_classify_threshold: Producer-configurable (issue #168,
                                  config.classification.auto_classify_threshold)
                                  — at or above this Jaccard similarity a
@@ -790,9 +808,29 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _singular(word: str) -> str:
+    """A light, rule-based singular form of a heading token.
+
+    Heading and label words are compared whole, so a plural on one side and a
+    singular on the other ("Residual Knowledge" against the label "Residuals",
+    "Notice" against "Notices") shared no token and scored 0. Only regular
+    plural endings are folded; words ending in -ss, -us or -is ("business",
+    "status", "analysis") and short words ("gas", "ties") are left alone. It is
+    a matching aid for the heading fast path only, not a general stemmer: the
+    content-similarity test keeps its own measured tokenization.
+    """
+    if len(word) <= 4 or not word.endswith("s"):
+        return word
+    if word.endswith(("ss", "us", "is")):
+        return word
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    return word[:-1]
+
+
 def _tokens(text: str) -> frozenset[str]:
-    """Return meaningful tokens (stop words excluded)."""
-    return frozenset(w for w in _normalize(text).split() if w not in _STOP_WORDS)
+    """Return meaningful tokens (stop words excluded), each in its singular form."""
+    return frozenset(_singular(w) for w in _normalize(text).split() if w not in _STOP_WORDS)
 
 
 def _jaccard(a: frozenset[str], b: frozenset[str]) -> float:
@@ -886,7 +924,15 @@ def _fast_classify(
 
     # Below auto_classify_threshold.
     if best_sim < ambiguity_threshold:
-        # Confidence too low even for judge escalation — auto-unclassified.
+        # The heading resembles no label closely enough to hint at one. A node
+        # that states something beyond its heading is still a clause, so the
+        # judge reads it, without a hint: auto-unclassifying it here dropped a
+        # clause from the playbook without any reader (a "Residual Knowledge"
+        # clause against the label "Residuals"; a form's "Survival" or "Venue"
+        # heading against "Survival Period" / "Dispute Resolution / Venue").
+        # A bare heading states nothing and stays unclassified.
+        if _has_operative_text(node):
+            return (None, None)
         return (
             ClauseClassification(
                 taxonomy_id=None,
