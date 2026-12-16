@@ -82,8 +82,9 @@ Config schema (YAML):
                                       # keep today's clause_classifier.py constants
                                       # (issue #168 — "type knowledge lives in config")
     ambiguity_threshold: 0.70         # below this Jaccard similarity a clause heading
-                                      # is auto-unclassified rather than escalated to
-                                      # the classification judge. Defaults to
+                                      # gives the classification judge no hint (a
+                                      # clause with body text is still judged; a bare
+                                      # heading stays unclassified). Defaults to
                                       # clause_classifier.AMBIGUITY_THRESHOLD (0.70).
     auto_classify_threshold: 0.85     # at or above this Jaccard similarity a clause
                                       # heading is auto-classified without the judge.

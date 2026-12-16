@@ -610,8 +610,15 @@ class _SpyJudge:
         ]
 
 
-def test_below_ambiguity_threshold_not_sent_to_judge() -> None:
-    """Node with best_sim = 0.60 (< 0.70): judge NOT called; result is unclassified.
+def test_below_ambiguity_threshold_sent_to_judge_without_hint() -> None:
+    """Node with best_sim = 0.60 (< 0.70) and body text: the judge is asked, with no hint.
+
+    A headed clause whose heading resembles no taxonomy label is still a
+    clause: auto-unclassifying it dropped it from the playbook without any
+    judge ever reading it (a "Residual Knowledge" clause against the label
+    "Residuals"; "Survival", "Venue" and "Counterparts" headings on a form).
+    Below the threshold the fast path's best match is too weak to steer the
+    judge, so no hint is passed.
 
     Jaccard construction:
       heading tokens  = {kappa, lambda, mu, nu, xi}         (5 tokens)
@@ -624,10 +631,72 @@ def test_below_ambiguity_threshold_not_sent_to_judge() -> None:
     spy = _SpyJudge()
     tree = _tree(_node("1", "kappa lambda mu nu xi", "Some text."))
     results = classify_tree(tree, taxonomy, spy)
-    assert spy.called is False, "Judge must NOT be called when best_sim < AMBIGUITY_THRESHOLD"
+    assert spy.called is True, "a headed node with body text must reach the judge"
+    assert spy.received_hints in (None, [None])
     assert len(results) == 1
     assert results[0].classification.taxonomy_id is None
     assert results[0].classification.basis == "unclassified"
+
+
+def test_zero_similarity_headed_clause_reaches_judge() -> None:
+    """A heading sharing no word with any label still reaches the judge (Jaccard 0)."""
+    taxonomy = _taxonomy(_entry("entry_kappa", "kappa lambda mu"))
+    spy = _SpyJudge()
+    tree = _tree(_node("1", "omicron pi", "Either party may use what it remembers."))
+    classify_tree(tree, taxonomy, spy)
+    assert spy.called is True
+
+
+def test_below_threshold_bare_heading_not_sent_to_judge() -> None:
+    """A below-threshold node whose text is only its heading states no clause: not asked."""
+    taxonomy = _taxonomy(_entry("entry_kappa", "kappa lambda mu"))
+    spy = _SpyJudge()
+    tree = _tree(_node("1", "omicron pi", "Omicron Pi"))
+    results = classify_tree(tree, taxonomy, spy)
+    assert spy.called is False
+    assert results[0].classification.basis == "unclassified"
+
+
+def test_below_threshold_skip_judge_still_respected() -> None:
+    """The not-a-clause predicate keeps a below-threshold node away from the judge."""
+    taxonomy = _taxonomy(_entry("entry_kappa", "kappa lambda mu"))
+    spy = _SpyJudge()
+    tree = _tree(_node("1", "omicron pi", "Some text."))
+    results = classify_tree(tree, taxonomy, spy, skip_judge=lambda node: True)
+    assert spy.called is False
+    assert results[0].classification.basis == "unclassified"
+
+
+def test_plural_heading_matches_singular_label() -> None:
+    """Heading tokens are compared in a light singular form: "Residual" ~ "Residuals"."""
+    taxonomy = _taxonomy(_entry("residuals", "Residuals"))
+    tree = _tree(_node("1", "Residual", "Either party may use residual knowledge."))
+    results = classify_tree(tree, taxonomy, _SpyJudge())
+    assert results[0].classification.taxonomy_id == "residuals"
+    assert results[0].classification.basis == "heading_similarity"
+
+
+@pytest.mark.parametrize(
+    ("word", "stem"),
+    [
+        ("residuals", "residual"),
+        ("notices", "notice"),
+        ("parties", "party"),
+        ("remedies", "remedy"),
+        ("counterparts", "counterpart"),
+        ("business", "business"),
+        ("status", "status"),
+        ("analysis", "analysis"),
+        ("access", "access"),
+        ("gas", "gas"),
+        ("bus", "bus"),
+        ("ties", "ties"),
+    ],
+)
+def test_heading_token_singular_form(word: str, stem: str) -> None:
+    from playbook_engine.clause_classifier import _singular
+
+    assert _singular(word) == stem
 
 
 def test_in_band_node_sent_to_judge_with_hint() -> None:

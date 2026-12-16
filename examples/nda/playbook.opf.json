@@ -396,7 +396,7 @@
         "n_opened_prior": 0,
         "n_kept_prior": 0,
         "n_moved_to_current": 0,
-        "n_changed_openings": 1
+        "n_changed_openings": 2
       },
       {
         "id": "clause.confidentiality_of_discussions",
@@ -471,6 +471,42 @@
         "n_changed_openings": 0
       },
       {
+        "id": "clause.data_protection_personal_data",
+        "taxonomy_id": "data_protection_personal_data",
+        "title": "Data Protection / Personal Data",
+        "our_standard": {
+          "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed.",
+          "source_ref": {
+            "document_id": "template",
+            "version": "template",
+            "clause_path": "18",
+            "char_span": [
+              4842,
+              5096
+            ]
+          },
+          "parts": [
+            {
+              "part_id": "9f3626c2",
+              "order": 1,
+              "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed."
+            }
+          ]
+        },
+        "prior_standards": [],
+        "why_changed": null,
+        "n_deals": 4,
+        "n_signed_standard": 4,
+        "n_variants": 0,
+        "n_refused": 0,
+        "n_opened_standard": 4,
+        "n_kept_standard": 4,
+        "n_opened_prior": 0,
+        "n_kept_prior": 0,
+        "n_moved_to_current": 0,
+        "n_changed_openings": 0
+      },
+      {
         "id": "clause.definition_confidential_info",
         "taxonomy_id": "definition_confidential_info",
         "title": "Definition of Confidential Information",
@@ -495,9 +531,9 @@
         },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 4,
+        "n_deals": 6,
         "n_signed_standard": 4,
-        "n_variants": 0,
+        "n_variants": 1,
         "n_refused": 0,
         "n_opened_standard": 4,
         "n_kept_standard": 4,
@@ -765,9 +801,9 @@
         },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 4,
+        "n_deals": 6,
         "n_signed_standard": 4,
-        "n_variants": 0,
+        "n_variants": 1,
         "n_refused": 0,
         "n_opened_standard": 4,
         "n_kept_standard": 4,
@@ -801,9 +837,9 @@
         },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 4,
+        "n_deals": 6,
         "n_signed_standard": 4,
-        "n_variants": 0,
+        "n_variants": 1,
         "n_refused": 0,
         "n_opened_standard": 4,
         "n_kept_standard": 4,
@@ -843,6 +879,24 @@
         "n_refused": 0,
         "n_opened_standard": 4,
         "n_kept_standard": 4,
+        "n_opened_prior": 0,
+        "n_kept_prior": 0,
+        "n_moved_to_current": 0,
+        "n_changed_openings": 0
+      },
+      {
+        "id": "clause.non_solicitation_employees",
+        "taxonomy_id": "non_solicitation_employees",
+        "title": "Non-Solicitation of Employees",
+        "our_standard": null,
+        "prior_standards": [],
+        "why_changed": null,
+        "n_deals": 1,
+        "n_signed_standard": 0,
+        "n_variants": 0,
+        "n_refused": 2,
+        "n_opened_standard": 0,
+        "n_kept_standard": 0,
         "n_opened_prior": 0,
         "n_kept_prior": 0,
         "n_moved_to_current": 0,
@@ -945,9 +999,9 @@
         },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 4,
+        "n_deals": 6,
         "n_signed_standard": 0,
-        "n_variants": 4,
+        "n_variants": 6,
         "n_refused": 0,
         "n_opened_standard": 0,
         "n_kept_standard": 0,
@@ -981,9 +1035,9 @@
         },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 4,
+        "n_deals": 6,
         "n_signed_standard": 4,
-        "n_variants": 0,
+        "n_variants": 1,
         "n_refused": 0,
         "n_opened_standard": 4,
         "n_kept_standard": 4,
@@ -1017,9 +1071,9 @@
         },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 4,
+        "n_deals": 6,
         "n_signed_standard": 4,
-        "n_variants": 0,
+        "n_variants": 1,
         "n_refused": 0,
         "n_opened_standard": 4,
         "n_kept_standard": 4,
@@ -1032,15 +1086,33 @@
         "id": "clause.residuals",
         "taxonomy_id": "residuals",
         "title": "Residuals",
-        "our_standard": null,
+        "our_standard": {
+          "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement.",
+          "source_ref": {
+            "document_id": "template",
+            "version": "template",
+            "clause_path": "13",
+            "char_span": [
+              3560,
+              3835
+            ]
+          },
+          "parts": [
+            {
+              "part_id": "f296c2a6",
+              "order": 1,
+              "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement."
+            }
+          ]
+        },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 1,
-        "n_signed_standard": 0,
+        "n_deals": 5,
+        "n_signed_standard": 4,
         "n_variants": 0,
         "n_refused": 1,
-        "n_opened_standard": 0,
-        "n_kept_standard": 0,
+        "n_opened_standard": 4,
+        "n_kept_standard": 4,
         "n_opened_prior": 0,
         "n_kept_prior": 0,
         "n_moved_to_current": 0,
@@ -1071,9 +1143,9 @@
         },
         "prior_standards": [],
         "why_changed": null,
-        "n_deals": 4,
+        "n_deals": 6,
         "n_signed_standard": 4,
-        "n_variants": 0,
+        "n_variants": 1,
         "n_refused": 0,
         "n_opened_standard": 4,
         "n_kept_standard": 4,
@@ -1225,6 +1297,42 @@
         "n_kept_prior": 0,
         "n_moved_to_current": 0,
         "n_changed_openings": 0
+      },
+      {
+        "id": "clause.trade_secret_carve_out",
+        "taxonomy_id": "trade_secret_carve_out",
+        "title": "Trade Secret Carve-Out",
+        "our_standard": {
+          "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law.",
+          "source_ref": {
+            "document_id": "template",
+            "version": "template",
+            "clause_path": "11",
+            "char_span": [
+              2955,
+              3164
+            ]
+          },
+          "parts": [
+            {
+              "part_id": "73e77151",
+              "order": 1,
+              "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law."
+            }
+          ]
+        },
+        "prior_standards": [],
+        "why_changed": null,
+        "n_deals": 4,
+        "n_signed_standard": 4,
+        "n_variants": 0,
+        "n_refused": 0,
+        "n_opened_standard": 4,
+        "n_kept_standard": 4,
+        "n_opened_prior": 0,
+        "n_kept_prior": 0,
+        "n_moved_to_current": 0,
+        "n_changed_openings": 0
       }
     ],
     "precedent": [
@@ -1334,6 +1442,35 @@
             "char_span": [
               6892,
               7072
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.e8383b37c3d65138",
+        "taxonomy_id": "data_protection_personal_data",
+        "document_id": "beta-industries",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-03-16",
+        "rounds": 0,
+        "signed_text": {
+          "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed.",
+          "ref": {
+            "document_id": "beta-industries",
+            "version": 4,
+            "clause_path": "18",
+            "char_span": [
+              5021,
+              5275
             ]
           },
           "vs_standard": null
@@ -1716,6 +1853,52 @@
         "refused_asks": []
       },
       {
+        "id": "prec.cbfc8cc63f4ca955",
+        "taxonomy_id": "non_solicitation_employees",
+        "document_id": "beta-industries",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-03-16",
+        "rounds": 3,
+        "signed_text": null,
+        "opened_with": "absent",
+        "opening_text": null,
+        "standard": false,
+        "moved": true,
+        "refused_asks": [
+          {
+            "text": "For a period of twelve (12) months following the date of this Agreement, neither party shall directly or indirectly solicit for employment or hire any employee of the other party.",
+            "round": 1,
+            "ref": {
+              "document_id": "beta-industries",
+              "version": 2,
+              "clause_path": "21",
+              "char_span": [
+                5484,
+                5684
+              ]
+            },
+            "vs_standard": null
+          },
+          {
+            "text": "For a period of six (6) months following the date of this Agreement, neither party shall directly solicit for employment any employee of the other party who was directly involved in the discussions contemplated by this Agreement. This restriction does not apply to general advertising or to an employee who approaches a party on an unsolicited basis.",
+            "round": 2,
+            "ref": {
+              "document_id": "beta-industries",
+              "version": 3,
+              "clause_path": "21",
+              "char_span": [
+                5669,
+                6040
+              ]
+            },
+            "vs_standard": null
+          }
+        ]
+      },
+      {
         "id": "prec.88ec1721b9e7e3ec",
         "taxonomy_id": "notice_of_unauthorized_disclosure",
         "document_id": "beta-industries",
@@ -1863,6 +2046,35 @@
             "char_span": [
               426,
               640
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.ff910dac7864a1c2",
+        "taxonomy_id": "residuals",
+        "document_id": "beta-industries",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-03-16",
+        "rounds": 0,
+        "signed_text": {
+          "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement.",
+          "ref": {
+            "document_id": "beta-industries",
+            "version": 4,
+            "clause_path": "13",
+            "char_span": [
+              3739,
+              4014
             ]
           },
           "vs_standard": null
@@ -2045,6 +2257,35 @@
         "refused_asks": []
       },
       {
+        "id": "prec.1c0dbcb163b76d0f",
+        "taxonomy_id": "trade_secret_carve_out",
+        "document_id": "beta-industries",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-03-16",
+        "rounds": 0,
+        "signed_text": {
+          "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law.",
+          "ref": {
+            "document_id": "beta-industries",
+            "version": 4,
+            "clause_path": "11",
+            "char_span": [
+              3134,
+              3343
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.5bac2d7cde957938",
         "taxonomy_id": "assignment",
         "document_id": "delta-ventures",
@@ -2150,6 +2391,35 @@
             "char_span": [
               6768,
               6948
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.09fa7cab7af9fe2a",
+        "taxonomy_id": "data_protection_personal_data",
+        "document_id": "delta-ventures",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-06-02",
+        "rounds": 0,
+        "signed_text": {
+          "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed.",
+          "ref": {
+            "document_id": "delta-ventures",
+            "version": 2,
+            "clause_path": "18",
+            "char_span": [
+              4897,
+              5151
             ]
           },
           "vs_standard": null
@@ -2661,6 +2931,35 @@
         "refused_asks": []
       },
       {
+        "id": "prec.ad6923fd61dd67e4",
+        "taxonomy_id": "residuals",
+        "document_id": "delta-ventures",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-06-02",
+        "rounds": 0,
+        "signed_text": {
+          "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement.",
+          "ref": {
+            "document_id": "delta-ventures",
+            "version": 2,
+            "clause_path": "13",
+            "char_span": [
+              3615,
+              3890
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.c07aafd212d05709",
         "taxonomy_id": "return_or_destruction",
         "document_id": "delta-ventures",
@@ -2806,6 +3105,35 @@
         "refused_asks": []
       },
       {
+        "id": "prec.a1c87d57e97684cb",
+        "taxonomy_id": "trade_secret_carve_out",
+        "document_id": "delta-ventures",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-06-02",
+        "rounds": 0,
+        "signed_text": {
+          "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law.",
+          "ref": {
+            "document_id": "delta-ventures",
+            "version": 2,
+            "clause_path": "11",
+            "char_span": [
+              3010,
+              3219
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.56f24ad426a18ebe",
         "taxonomy_id": "assignment",
         "document_id": "epsilon-systems",
@@ -2937,6 +3265,35 @@
             "char_span": [
               7023,
               7203
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.e3c10fe7ebff7f6d",
+        "taxonomy_id": "data_protection_personal_data",
+        "document_id": "epsilon-systems",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9045454545454545,
+        "signed": true,
+        "signed_on": "2022-09-12",
+        "rounds": 0,
+        "signed_text": {
+          "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed.",
+          "ref": {
+            "document_id": "epsilon-systems",
+            "version": 3,
+            "clause_path": "19",
+            "char_span": [
+              5157,
+              5411
             ]
           },
           "vs_standard": null
@@ -3437,6 +3794,35 @@
         "refused_asks": []
       },
       {
+        "id": "prec.409e8d7fbe906b70",
+        "taxonomy_id": "residuals",
+        "document_id": "epsilon-systems",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9045454545454545,
+        "signed": true,
+        "signed_on": "2022-09-12",
+        "rounds": 0,
+        "signed_text": {
+          "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement.",
+          "ref": {
+            "document_id": "epsilon-systems",
+            "version": 3,
+            "clause_path": "13",
+            "char_span": [
+              3621,
+              3896
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.edc5ab6d6d5132b0",
         "taxonomy_id": "return_or_destruction",
         "document_id": "epsilon-systems",
@@ -3582,6 +3968,35 @@
         "refused_asks": []
       },
       {
+        "id": "prec.b1408ad3f66ecbc8",
+        "taxonomy_id": "trade_secret_carve_out",
+        "document_id": "epsilon-systems",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9045454545454545,
+        "signed": true,
+        "signed_on": "2022-09-12",
+        "rounds": 0,
+        "signed_text": {
+          "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law.",
+          "ref": {
+            "document_id": "epsilon-systems",
+            "version": 3,
+            "clause_path": "11",
+            "char_span": [
+              3016,
+              3225
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.504cbf2bb2ad08dd",
         "taxonomy_id": "assignment",
         "document_id": "gamma-holdings",
@@ -3713,6 +4128,35 @@
             "char_span": [
               6818,
               6998
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.a6cc2024b56e21c1",
+        "taxonomy_id": "data_protection_personal_data",
+        "document_id": "gamma-holdings",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-11-30",
+        "rounds": 0,
+        "signed_text": {
+          "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed.",
+          "ref": {
+            "document_id": "gamma-holdings",
+            "version": 3,
+            "clause_path": "18",
+            "char_span": [
+              4952,
+              5206
             ]
           },
           "vs_standard": null
@@ -4203,6 +4647,35 @@
         "refused_asks": []
       },
       {
+        "id": "prec.5ebf04ec43024a51",
+        "taxonomy_id": "residuals",
+        "document_id": "gamma-holdings",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-11-30",
+        "rounds": 0,
+        "signed_text": {
+          "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement.",
+          "ref": {
+            "document_id": "gamma-holdings",
+            "version": 3,
+            "clause_path": "13",
+            "char_span": [
+              3648,
+              3923
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.9ba33df2eebbe14f",
         "taxonomy_id": "return_or_destruction",
         "document_id": "gamma-holdings",
@@ -4348,6 +4821,35 @@
         "refused_asks": []
       },
       {
+        "id": "prec.f0ccaf74198d6e60",
+        "taxonomy_id": "trade_secret_carve_out",
+        "document_id": "gamma-holdings",
+        "paper": "ours",
+        "paper_basis": "template_similarity",
+        "paper_confidence": 0.9268518518518518,
+        "signed": true,
+        "signed_on": "2022-11-30",
+        "rounds": 0,
+        "signed_text": {
+          "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law.",
+          "ref": {
+            "document_id": "gamma-holdings",
+            "version": 3,
+            "clause_path": "11",
+            "char_span": [
+              3043,
+              3252
+            ]
+          },
+          "vs_standard": null
+        },
+        "opened_with": "standard",
+        "opening_text": null,
+        "standard": true,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.06586e19496e2d17",
         "taxonomy_id": "assignment",
         "document_id": "theta-logistics",
@@ -4426,8 +4928,34 @@
             "check": null
           }
         },
-        "opened_with": "absent",
-        "opening_text": null,
+        "opened_with": "non_standard",
+        "opening_text": {
+          "text": "The receiving party may disclose Confidential Information to the extent required by law, regulation, or court order.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 1,
+            "clause_path": "7",
+            "char_span": [
+              1370,
+              1509
+            ]
+          },
+          "vs_standard": {
+            "label": "less_protective",
+            "reason": "Compelled disclosure without the notice and minimum-disclosure conditions.",
+            "parts": [
+              {
+                "part_id": "508230d8",
+                "status": "present",
+                "relation": "less_protective",
+                "reason": "Allows disclosure required by law with no prior notice to the discloser and no limit to the portion legally required."
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
         "standard": false,
         "moved": true,
         "refused_asks": []
@@ -4461,6 +4989,49 @@
                 "part_id": "7316d0b8",
                 "status": "present",
                 "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.4f2f5105d0ead0c3",
+        "taxonomy_id": "definition_confidential_info",
+        "document_id": "theta-logistics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "\"Confidential Information\" means all information disclosed by one party to the other, in any form, whether or not marked or identified as confidential, relating to the disclosing party's business, products, customers, finances, or technology.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 2,
+            "clause_path": "2",
+            "char_span": [
+              310,
+              580
+            ]
+          },
+          "vs_standard": {
+            "label": "more_protective",
+            "reason": "A broader definition that does not depend on marking or a reasonable-person test.",
+            "parts": [
+              {
+                "part_id": "2b545423",
+                "status": "present",
+                "relation": "more_protective",
+                "reason": "Covers all information relating to the discloser's business, marked or not, rather than only designated or evidently confidential information."
               }
             ],
             "additions": [],
@@ -4745,6 +5316,91 @@
         "refused_asks": []
       },
       {
+        "id": "prec.9dcaf369a8a32489",
+        "taxonomy_id": "no_license_ip_ownership",
+        "document_id": "theta-logistics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "Nothing in this Agreement grants any license or right under any intellectual property of the disclosing party.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 2,
+            "clause_path": "11",
+            "char_span": [
+              2212,
+              2337
+            ]
+          },
+          "vs_standard": {
+            "label": "equivalent",
+            "reason": "The same no-license grant; ownership retention is implicit.",
+            "parts": [
+              {
+                "part_id": "a9c13068",
+                "status": "present",
+                "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.78ec37cd325cf2db",
+        "taxonomy_id": "no_obligation_to_proceed",
+        "document_id": "theta-logistics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "This Agreement does not obligate either party to enter into any further agreement or transaction.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 2,
+            "clause_path": "14",
+            "char_span": [
+              2611,
+              2726
+            ]
+          },
+          "vs_standard": {
+            "label": "less_protective",
+            "reason": "A short no-obligation clause without the no-exclusivity and freedom-to-deal statements.",
+            "parts": [
+              {
+                "part_id": "f041c579",
+                "status": "present",
+                "relation": "less_protective",
+                "reason": "Keeps only the no-obligation statement and drops no exclusivity, freedom to talk to third parties and the right to end discussions."
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.4f5cf4f840e79e05",
         "taxonomy_id": "no_warranty_as_is",
         "document_id": "theta-logistics",
@@ -4816,6 +5472,181 @@
                 "status": "present",
                 "relation": "less_protective",
                 "reason": "Drops the rule that notices are effective on receipt."
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.34372d8728e3aff1",
+        "taxonomy_id": "parties_and_recitals",
+        "document_id": "theta-logistics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "This Confidentiality Agreement is made between Theta Logistics, LLC (\"Company\") and AlphaCorp Holdings, Inc. (\"Counterparty\"). The parties wish to explore a business opportunity and may exchange confidential information for that purpose.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 2,
+            "clause_path": "1",
+            "char_span": [
+              59,
+              309
+            ]
+          },
+          "vs_standard": {
+            "label": "equivalent",
+            "reason": "Only filled-in party names and defined terms differ; the exchange stays mutual.",
+            "parts": [
+              {
+                "part_id": "ef473c34",
+                "status": "present",
+                "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.593a4f4882090387",
+        "taxonomy_id": "permitted_disclosure_reps",
+        "document_id": "theta-logistics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "The receiving party may disclose Confidential Information to its employees who need to know it for the permitted use and who are subject to written confidentiality obligations.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 2,
+            "clause_path": "6",
+            "char_span": [
+              1360,
+              1563
+            ]
+          },
+          "vs_standard": {
+            "label": "mixed",
+            "reason": "A narrower disclosure circle, but no responsibility for breaches by those it discloses to.",
+            "parts": [
+              {
+                "part_id": "c455b375",
+                "status": "present",
+                "relation": "more_protective",
+                "reason": "Limits disclosure to employees only, not affiliates or professional advisers."
+              }
+            ],
+            "additions": [
+              {
+                "summary": "Drops the statement that the recipient remains responsible for any breach by the people it discloses to.",
+                "effect": "less_protective"
+              }
+            ],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.a1b3025c724e6706",
+        "taxonomy_id": "purpose_permitted_use",
+        "document_id": "theta-logistics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "The receiving party shall use Confidential Information only to evaluate the business opportunity described above.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 2,
+            "clause_path": "4",
+            "char_span": [
+              1012,
+              1160
+            ]
+          },
+          "vs_standard": {
+            "label": "equivalent",
+            "reason": "Use limited to evaluating the opportunity, the same restriction in different words.",
+            "parts": [
+              {
+                "part_id": "e7fb263b",
+                "status": "present",
+                "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.1837dfb131b0af33",
+        "taxonomy_id": "return_or_destruction",
+        "document_id": "theta-logistics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "On written request, the receiving party shall promptly return or destroy all Confidential Information and all copies of it.",
+          "ref": {
+            "document_id": "theta-logistics",
+            "version": 2,
+            "clause_path": "10",
+            "char_span": [
+              2064,
+              2211
+            ]
+          },
+          "vs_standard": {
+            "label": "more_protective",
+            "reason": "Stricter return: no retained copies allowed, though certification is not mentioned.",
+            "parts": [
+              {
+                "part_id": "25db59b8",
+                "status": "present",
+                "relation": "more_protective",
+                "reason": "Requires return or destruction of all copies with no carve-out for backups or legally required retention."
               }
             ],
             "additions": [],
@@ -5106,8 +5937,34 @@
             "check": null
           }
         },
-        "opened_with": "absent",
-        "opening_text": null,
+        "opened_with": "non_standard",
+        "opening_text": {
+          "text": "The receiving party may disclose Confidential Information to the extent required by law, regulation, or court order.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 1,
+            "clause_path": "7",
+            "char_span": [
+              1372,
+              1511
+            ]
+          },
+          "vs_standard": {
+            "label": "less_protective",
+            "reason": "Compelled disclosure without the notice and minimum-disclosure conditions.",
+            "parts": [
+              {
+                "part_id": "508230d8",
+                "status": "present",
+                "relation": "less_protective",
+                "reason": "Allows disclosure required by law with no prior notice to the discloser and no limit to the portion legally required."
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
         "standard": false,
         "moved": true,
         "refused_asks": []
@@ -5141,6 +5998,49 @@
                 "part_id": "7316d0b8",
                 "status": "present",
                 "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.43748ae78281d288",
+        "taxonomy_id": "definition_confidential_info",
+        "document_id": "zeta-diagnostics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "\"Confidential Information\" means all information disclosed by one party to the other, in any form, whether or not marked or identified as confidential, relating to the disclosing party's business, products, customers, finances, or technology.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 3,
+            "clause_path": "2",
+            "char_span": [
+              312,
+              582
+            ]
+          },
+          "vs_standard": {
+            "label": "more_protective",
+            "reason": "A broader definition that does not depend on marking or a reasonable-person test.",
+            "parts": [
+              {
+                "part_id": "2b545423",
+                "status": "present",
+                "relation": "more_protective",
+                "reason": "Covers all information relating to the discloser's business, marked or not, rather than only designated or evidently confidential information."
               }
             ],
             "additions": [],
@@ -5437,6 +6337,91 @@
         "refused_asks": []
       },
       {
+        "id": "prec.0c5cdf50c504dd9d",
+        "taxonomy_id": "no_license_ip_ownership",
+        "document_id": "zeta-diagnostics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "Nothing in this Agreement grants any license or right under any intellectual property of the disclosing party.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 3,
+            "clause_path": "11",
+            "char_span": [
+              2213,
+              2338
+            ]
+          },
+          "vs_standard": {
+            "label": "equivalent",
+            "reason": "The same no-license grant; ownership retention is implicit.",
+            "parts": [
+              {
+                "part_id": "a9c13068",
+                "status": "present",
+                "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.e070cb648646e18e",
+        "taxonomy_id": "no_obligation_to_proceed",
+        "document_id": "zeta-diagnostics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "This Agreement does not obligate either party to enter into any further agreement or transaction.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 3,
+            "clause_path": "15",
+            "char_span": [
+              2866,
+              2981
+            ]
+          },
+          "vs_standard": {
+            "label": "less_protective",
+            "reason": "A short no-obligation clause without the no-exclusivity and freedom-to-deal statements.",
+            "parts": [
+              {
+                "part_id": "f041c579",
+                "status": "present",
+                "relation": "less_protective",
+                "reason": "Keeps only the no-obligation statement and drops no exclusivity, freedom to talk to third parties and the right to end discussions."
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.06c38c92f6004e39",
         "taxonomy_id": "no_warranty_as_is",
         "document_id": "zeta-diagnostics",
@@ -5522,6 +6507,138 @@
         "refused_asks": []
       },
       {
+        "id": "prec.215fecf8cdbe1843",
+        "taxonomy_id": "parties_and_recitals",
+        "document_id": "zeta-diagnostics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "This Confidentiality Agreement is made between Zeta Diagnostics, Inc. (\"Company\") and AlphaCorp Holdings, Inc. (\"Counterparty\"). The parties wish to explore a business opportunity and may exchange confidential information for that purpose.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 3,
+            "clause_path": "1",
+            "char_span": [
+              59,
+              311
+            ]
+          },
+          "vs_standard": {
+            "label": "equivalent",
+            "reason": "Only filled-in party names and defined terms differ; the exchange stays mutual.",
+            "parts": [
+              {
+                "part_id": "ef473c34",
+                "status": "present",
+                "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.98147768daf82e5f",
+        "taxonomy_id": "permitted_disclosure_reps",
+        "document_id": "zeta-diagnostics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "The receiving party may disclose Confidential Information to its employees who need to know it for the permitted use and who are subject to written confidentiality obligations.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 3,
+            "clause_path": "6",
+            "char_span": [
+              1362,
+              1565
+            ]
+          },
+          "vs_standard": {
+            "label": "mixed",
+            "reason": "A narrower disclosure circle, but no responsibility for breaches by those it discloses to.",
+            "parts": [
+              {
+                "part_id": "c455b375",
+                "status": "present",
+                "relation": "more_protective",
+                "reason": "Limits disclosure to employees only, not affiliates or professional advisers."
+              }
+            ],
+            "additions": [
+              {
+                "summary": "Drops the statement that the recipient remains responsible for any breach by the people it discloses to.",
+                "effect": "less_protective"
+              }
+            ],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
+        "id": "prec.227532a4109651ca",
+        "taxonomy_id": "purpose_permitted_use",
+        "document_id": "zeta-diagnostics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "The receiving party shall use Confidential Information only to evaluate the business opportunity described above.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 3,
+            "clause_path": "4",
+            "char_span": [
+              1014,
+              1162
+            ]
+          },
+          "vs_standard": {
+            "label": "equivalent",
+            "reason": "Use limited to evaluating the opportunity, the same restriction in different words.",
+            "parts": [
+              {
+                "part_id": "e7fb263b",
+                "status": "present",
+                "relation": "equivalent"
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
+      },
+      {
         "id": "prec.f922f60ac2c2e0d6",
         "taxonomy_id": "residuals",
         "document_id": "zeta-diagnostics",
@@ -5549,9 +6666,66 @@
                 1757
               ]
             },
-            "vs_standard": null
+            "vs_standard": {
+              "label": "less_protective",
+              "reason": "A residuals clause that lets the recipient use what its people remember for any purpose.",
+              "parts": [
+                {
+                  "part_id": "f296c2a6",
+                  "status": "present",
+                  "relation": "less_protective",
+                  "reason": "Grants the receiving party the right to use residuals for any purpose, the opposite of our no-residuals clause."
+                }
+              ],
+              "additions": [],
+              "basis": "agent",
+              "check": null
+            }
           }
         ]
+      },
+      {
+        "id": "prec.a6eaec4fb4e2fe01",
+        "taxonomy_id": "return_or_destruction",
+        "document_id": "zeta-diagnostics",
+        "paper": "theirs",
+        "paper_basis": "llm",
+        "paper_confidence": 0.85,
+        "signed": true,
+        "signed_on": null,
+        "rounds": 0,
+        "signed_text": {
+          "text": "On written request, the receiving party shall promptly return or destroy all Confidential Information and all copies of it.",
+          "ref": {
+            "document_id": "zeta-diagnostics",
+            "version": 3,
+            "clause_path": "10",
+            "char_span": [
+              2065,
+              2212
+            ]
+          },
+          "vs_standard": {
+            "label": "more_protective",
+            "reason": "Stricter return: no retained copies allowed, though certification is not mentioned.",
+            "parts": [
+              {
+                "part_id": "25db59b8",
+                "status": "present",
+                "relation": "more_protective",
+                "reason": "Requires return or destruction of all copies with no carve-out for backups or legally required retention."
+              }
+            ],
+            "additions": [],
+            "basis": "agent",
+            "check": null
+          }
+        },
+        "opened_with": "non_standard",
+        "opening_text": null,
+        "standard": false,
+        "moved": false,
+        "refused_asks": []
       },
       {
         "id": "prec.719f0154b3680941",
@@ -5739,53 +6913,13 @@
           "candidates": []
         },
         {
-          "id": "abs.957fc3891191583c",
-          "taxonomy_id": "residuals",
+          "id": "abs.661085407362e76b",
+          "taxonomy_id": "non_solicitation_employees",
           "document_id": "beta-industries",
-          "status": "possibly_present",
+          "status": "absent_verified",
           "basis": "scored",
           "n_checked": 27,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "beta-industries",
-                "version": 4,
-                "clause_path": "13",
-                "char_span": [
-                  3739,
-                  4014
-                ]
-              },
-              "score": 0.286,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "beta-industries",
-                "version": 4,
-                "clause_path": "2",
-                "char_span": [
-                  426,
-                  640
-                ]
-              },
-              "score": 0.211,
-              "filed_under": "purpose_permitted_use"
-            },
-            {
-              "ref": {
-                "document_id": "beta-industries",
-                "version": 4,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  425
-                ]
-              },
-              "score": 0.13,
-              "filed_under": "parties_and_recitals"
-            }
-          ]
+          "candidates": []
         },
         {
           "id": "abs.f19e831a4c686aba",
@@ -5797,102 +6931,22 @@
           "candidates": []
         },
         {
-          "id": "abs.3f2dccfe608002f0",
-          "taxonomy_id": "residuals",
+          "id": "abs.df0e4bdce21808e1",
+          "taxonomy_id": "non_solicitation_employees",
           "document_id": "delta-ventures",
-          "status": "possibly_present",
+          "status": "absent_verified",
           "basis": "scored",
           "n_checked": 27,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "delta-ventures",
-                "version": 2,
-                "clause_path": "13",
-                "char_span": [
-                  3615,
-                  3890
-                ]
-              },
-              "score": 0.286,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "delta-ventures",
-                "version": 2,
-                "clause_path": "2",
-                "char_span": [
-                  424,
-                  638
-                ]
-              },
-              "score": 0.211,
-              "filed_under": "purpose_permitted_use"
-            },
-            {
-              "ref": {
-                "document_id": "delta-ventures",
-                "version": 2,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  423
-                ]
-              },
-              "score": 0.13,
-              "filed_under": "parties_and_recitals"
-            }
-          ]
+          "candidates": []
         },
         {
-          "id": "abs.73e219f2e84fc5f4",
-          "taxonomy_id": "residuals",
+          "id": "abs.3a373be6f494e8c0",
+          "taxonomy_id": "non_solicitation_employees",
           "document_id": "epsilon-systems",
-          "status": "possibly_present",
+          "status": "absent_verified",
           "basis": "scored",
           "n_checked": 28,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "epsilon-systems",
-                "version": 3,
-                "clause_path": "13",
-                "char_span": [
-                  3621,
-                  3896
-                ]
-              },
-              "score": 0.286,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "epsilon-systems",
-                "version": 3,
-                "clause_path": "2",
-                "char_span": [
-                  430,
-                  644
-                ]
-              },
-              "score": 0.211,
-              "filed_under": "purpose_permitted_use"
-            },
-            {
-              "ref": {
-                "document_id": "epsilon-systems",
-                "version": 3,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  429
-                ]
-              },
-              "score": 0.13,
-              "filed_under": "parties_and_recitals"
-            }
-          ]
+          "candidates": []
         },
         {
           "id": "abs.91465c705cc01859",
@@ -5904,53 +6958,13 @@
           "candidates": []
         },
         {
-          "id": "abs.b840630d57b78595",
-          "taxonomy_id": "residuals",
+          "id": "abs.90f588a65cc1a98b",
+          "taxonomy_id": "non_solicitation_employees",
           "document_id": "gamma-holdings",
-          "status": "possibly_present",
+          "status": "absent_verified",
           "basis": "scored",
           "n_checked": 27,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "gamma-holdings",
-                "version": 3,
-                "clause_path": "13",
-                "char_span": [
-                  3648,
-                  3923
-                ]
-              },
-              "score": 0.286,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "gamma-holdings",
-                "version": 3,
-                "clause_path": "2",
-                "char_span": [
-                  427,
-                  641
-                ]
-              },
-              "score": 0.211,
-              "filed_under": "purpose_permitted_use"
-            },
-            {
-              "ref": {
-                "document_id": "gamma-holdings",
-                "version": 3,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  426
-                ]
-              },
-              "score": 0.13,
-              "filed_under": "parties_and_recitals"
-            }
-          ]
+          "candidates": []
         },
         {
           "id": "abs.28b3c4bce4508b7a",
@@ -5989,8 +7003,8 @@
           ]
         },
         {
-          "id": "abs.00a36d17b8677cc2",
-          "taxonomy_id": "definition_confidential_info",
+          "id": "abs.d450cf7e333e6765",
+          "taxonomy_id": "data_protection_personal_data",
           "document_id": "theta-logistics",
           "status": "possibly_present",
           "basis": "scored",
@@ -6000,14 +7014,14 @@
               "ref": {
                 "document_id": "theta-logistics",
                 "version": 2,
-                "clause_path": "2",
+                "clause_path": "14",
                 "char_span": [
-                  310,
-                  580
+                  2611,
+                  2726
                 ]
               },
-              "score": 0.108,
-              "filed_under": null
+              "score": 0.1,
+              "filed_under": "no_obligation_to_proceed"
             }
           ]
         },
@@ -6044,76 +7058,13 @@
           ]
         },
         {
-          "id": "abs.171aa8f98786c10f",
-          "taxonomy_id": "no_license_ip_ownership",
+          "id": "abs.7ab6939b227def0e",
+          "taxonomy_id": "non_solicitation_employees",
           "document_id": "theta-logistics",
-          "status": "possibly_present",
+          "status": "absent_verified",
           "basis": "scored",
           "n_checked": 21,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "11",
-                "char_span": [
-                  2212,
-                  2337
-                ]
-              },
-              "score": 0.208,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "5",
-                "char_span": [
-                  1161,
-                  1359
-                ]
-              },
-              "score": 0.129,
-              "filed_under": "standard_of_care"
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "10",
-                "char_span": [
-                  2064,
-                  2211
-                ]
-              },
-              "score": 0.107,
-              "filed_under": null
-            }
-          ]
-        },
-        {
-          "id": "abs.bb4acc8c46638593",
-          "taxonomy_id": "no_obligation_to_proceed",
-          "document_id": "theta-logistics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 21,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "11",
-                "char_span": [
-                  2212,
-                  2337
-                ]
-              },
-              "score": 0.105,
-              "filed_under": null
-            }
-          ]
+          "candidates": []
         },
         {
           "id": "abs.98cbf1a9633cd25e",
@@ -6134,7 +7085,7 @@
                 ]
               },
               "score": 0.154,
-              "filed_under": null
+              "filed_under": "purpose_permitted_use"
             },
             {
               "ref": {
@@ -6147,7 +7098,7 @@
                 ]
               },
               "score": 0.13,
-              "filed_under": null
+              "filed_under": "return_or_destruction"
             },
             {
               "ref": {
@@ -6160,154 +7111,7 @@
                 ]
               },
               "score": 0.12,
-              "filed_under": null
-            }
-          ]
-        },
-        {
-          "id": "abs.63b44f8d066aaaa8",
-          "taxonomy_id": "parties_and_recitals",
-          "document_id": "theta-logistics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 21,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  309
-                ]
-              },
-              "score": 0.219,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "7",
-                "char_span": [
-                  1564,
-                  1842
-                ]
-              },
-              "score": 0.105,
-              "filed_under": "compelled_disclosure"
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "6",
-                "char_span": [
-                  1360,
-                  1563
-                ]
-              },
-              "score": 0.1,
-              "filed_under": null
-            }
-          ]
-        },
-        {
-          "id": "abs.a59930efc8661980",
-          "taxonomy_id": "permitted_disclosure_reps",
-          "document_id": "theta-logistics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 21,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "6",
-                "char_span": [
-                  1360,
-                  1563
-                ]
-              },
-              "score": 0.296,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "5",
-                "char_span": [
-                  1161,
-                  1359
-                ]
-              },
-              "score": 0.125,
-              "filed_under": "standard_of_care"
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  309
-                ]
-              },
-              "score": 0.111,
-              "filed_under": null
-            }
-          ]
-        },
-        {
-          "id": "abs.ae3e6be63752f3ad",
-          "taxonomy_id": "purpose_permitted_use",
-          "document_id": "theta-logistics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 21,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  309
-                ]
-              },
-              "score": 0.176,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "4",
-                "char_span": [
-                  1012,
-                  1160
-                ]
-              },
-              "score": 0.158,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "6",
-                "char_span": [
-                  1360,
-                  1563
-                ]
-              },
-              "score": 0.136,
-              "filed_under": null
+              "filed_under": "parties_and_recitals"
             }
           ]
         },
@@ -6330,7 +7134,7 @@
                 ]
               },
               "score": 0.182,
-              "filed_under": null
+              "filed_under": "purpose_permitted_use"
             },
             {
               "ref": {
@@ -6342,27 +7146,27 @@
                   1563
                 ]
               },
-              "score": 0.16,
-              "filed_under": null
+              "score": 0.167,
+              "filed_under": "permitted_disclosure_reps"
             },
             {
               "ref": {
                 "document_id": "theta-logistics",
                 "version": 2,
-                "clause_path": "1",
+                "clause_path": "11",
                 "char_span": [
-                  59,
-                  309
+                  2212,
+                  2337
                 ]
               },
-              "score": 0.143,
-              "filed_under": null
+              "score": 0.15,
+              "filed_under": "no_license_ip_ownership"
             }
           ]
         },
         {
-          "id": "abs.18dc0650b4ea3a0a",
-          "taxonomy_id": "return_or_destruction",
+          "id": "abs.d4798f961b58854d",
+          "taxonomy_id": "trade_secret_carve_out",
           "document_id": "theta-logistics",
           "status": "possibly_present",
           "basis": "scored",
@@ -6372,40 +7176,14 @@
               "ref": {
                 "document_id": "theta-logistics",
                 "version": 2,
-                "clause_path": "10",
+                "clause_path": "3",
                 "char_span": [
-                  2064,
-                  2211
+                  581,
+                  1011
                 ]
               },
-              "score": 0.242,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "7",
-                "char_span": [
-                  1564,
-                  1842
-                ]
-              },
-              "score": 0.104,
-              "filed_under": "compelled_disclosure"
-            },
-            {
-              "ref": {
-                "document_id": "theta-logistics",
-                "version": 2,
-                "clause_path": "6",
-                "char_span": [
-                  1360,
-                  1563
-                ]
-              },
-              "score": 0.1,
-              "filed_under": null
+              "score": 0.118,
+              "filed_under": "exclusions_from_confidential"
             }
           ]
         },
@@ -6446,8 +7224,8 @@
           ]
         },
         {
-          "id": "abs.3baa46c164d32b45",
-          "taxonomy_id": "definition_confidential_info",
+          "id": "abs.a1c3501d533fb8d8",
+          "taxonomy_id": "data_protection_personal_data",
           "document_id": "zeta-diagnostics",
           "status": "possibly_present",
           "basis": "scored",
@@ -6457,14 +7235,14 @@
               "ref": {
                 "document_id": "zeta-diagnostics",
                 "version": 3,
-                "clause_path": "2",
+                "clause_path": "15",
                 "char_span": [
-                  312,
-                  582
+                  2866,
+                  2981
                 ]
               },
-              "score": 0.108,
-              "filed_under": null
+              "score": 0.1,
+              "filed_under": "no_obligation_to_proceed"
             }
           ]
         },
@@ -6478,76 +7256,13 @@
           "candidates": []
         },
         {
-          "id": "abs.bbdfd3504c8cde94",
-          "taxonomy_id": "no_license_ip_ownership",
+          "id": "abs.8191d90382ed27d1",
+          "taxonomy_id": "non_solicitation_employees",
           "document_id": "zeta-diagnostics",
-          "status": "possibly_present",
+          "status": "absent_verified",
           "basis": "scored",
           "n_checked": 22,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "11",
-                "char_span": [
-                  2213,
-                  2338
-                ]
-              },
-              "score": 0.208,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "5",
-                "char_span": [
-                  1163,
-                  1361
-                ]
-              },
-              "score": 0.129,
-              "filed_under": "standard_of_care"
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "10",
-                "char_span": [
-                  2065,
-                  2212
-                ]
-              },
-              "score": 0.107,
-              "filed_under": null
-            }
-          ]
-        },
-        {
-          "id": "abs.7c239f3af3f82815",
-          "taxonomy_id": "no_obligation_to_proceed",
-          "document_id": "zeta-diagnostics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 22,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "11",
-                "char_span": [
-                  2213,
-                  2338
-                ]
-              },
-              "score": 0.105,
-              "filed_under": null
-            }
-          ]
+          "candidates": []
         },
         {
           "id": "abs.b58fc4d91e5cb65d",
@@ -6568,7 +7283,7 @@
                 ]
               },
               "score": 0.154,
-              "filed_under": null
+              "filed_under": "purpose_permitted_use"
             },
             {
               "ref": {
@@ -6581,7 +7296,7 @@
                 ]
               },
               "score": 0.13,
-              "filed_under": null
+              "filed_under": "return_or_destruction"
             },
             {
               "ref": {
@@ -6594,154 +7309,7 @@
                 ]
               },
               "score": 0.12,
-              "filed_under": null
-            }
-          ]
-        },
-        {
-          "id": "abs.4987a07867fd3a50",
-          "taxonomy_id": "parties_and_recitals",
-          "document_id": "zeta-diagnostics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 22,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  311
-                ]
-              },
-              "score": 0.226,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "7",
-                "char_span": [
-                  1566,
-                  1844
-                ]
-              },
-              "score": 0.105,
-              "filed_under": "compelled_disclosure"
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "6",
-                "char_span": [
-                  1362,
-                  1565
-                ]
-              },
-              "score": 0.1,
-              "filed_under": null
-            }
-          ]
-        },
-        {
-          "id": "abs.c373fa6a614ff06d",
-          "taxonomy_id": "permitted_disclosure_reps",
-          "document_id": "zeta-diagnostics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 22,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "6",
-                "char_span": [
-                  1362,
-                  1565
-                ]
-              },
-              "score": 0.296,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "5",
-                "char_span": [
-                  1163,
-                  1361
-                ]
-              },
-              "score": 0.125,
-              "filed_under": "standard_of_care"
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "13",
-                "char_span": [
-                  2453,
-                  2706
-                ]
-              },
-              "score": 0.12,
-              "filed_under": "limitation_of_liability"
-            }
-          ]
-        },
-        {
-          "id": "abs.adf6096790dc2c97",
-          "taxonomy_id": "purpose_permitted_use",
-          "document_id": "zeta-diagnostics",
-          "status": "possibly_present",
-          "basis": "scored",
-          "n_checked": 22,
-          "candidates": [
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "1",
-                "char_span": [
-                  59,
-                  311
-                ]
-              },
-              "score": 0.176,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "4",
-                "char_span": [
-                  1014,
-                  1162
-                ]
-              },
-              "score": 0.158,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "6",
-                "char_span": [
-                  1362,
-                  1565
-                ]
-              },
-              "score": 0.136,
-              "filed_under": null
+              "filed_under": "parties_and_recitals"
             }
           ]
         },
@@ -6764,7 +7332,7 @@
                 ]
               },
               "score": 0.182,
-              "filed_under": null
+              "filed_under": "purpose_permitted_use"
             },
             {
               "ref": {
@@ -6776,27 +7344,27 @@
                   1565
                 ]
               },
-              "score": 0.16,
-              "filed_under": null
+              "score": 0.167,
+              "filed_under": "permitted_disclosure_reps"
             },
             {
               "ref": {
                 "document_id": "zeta-diagnostics",
                 "version": 3,
-                "clause_path": "1",
+                "clause_path": "11",
                 "char_span": [
-                  59,
-                  311
+                  2213,
+                  2338
                 ]
               },
-              "score": 0.143,
-              "filed_under": null
+              "score": 0.15,
+              "filed_under": "no_license_ip_ownership"
             }
           ]
         },
         {
-          "id": "abs.183ef6b739088657",
-          "taxonomy_id": "return_or_destruction",
+          "id": "abs.94e7a270c49ddfd7",
+          "taxonomy_id": "trade_secret_carve_out",
           "document_id": "zeta-diagnostics",
           "status": "possibly_present",
           "basis": "scored",
@@ -6806,40 +7374,14 @@
               "ref": {
                 "document_id": "zeta-diagnostics",
                 "version": 3,
-                "clause_path": "10",
+                "clause_path": "3",
                 "char_span": [
-                  2065,
-                  2212
+                  583,
+                  1013
                 ]
               },
-              "score": 0.242,
-              "filed_under": null
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "7",
-                "char_span": [
-                  1566,
-                  1844
-                ]
-              },
-              "score": 0.104,
-              "filed_under": "compelled_disclosure"
-            },
-            {
-              "ref": {
-                "document_id": "zeta-diagnostics",
-                "version": 3,
-                "clause_path": "6",
-                "char_span": [
-                  1362,
-                  1565
-                ]
-              },
-              "score": 0.1,
-              "filed_under": null
+              "score": 0.118,
+              "filed_under": "exclusions_from_confidential"
             }
           ]
         }
@@ -6851,7 +7393,7 @@
     "version": 1,
     "generation": {
       "generated_by": "playbook-engine",
-      "generated_at": "2026-12-04T18:32:38+00:00",
+      "generated_at": "2026-12-16T17:49:39+00:00",
       "interview": [
         {
           "q": "rounds",
@@ -6884,7 +7426,7 @@
           "answer": "Terse — reviewed by in-house counsel who already knows the standard form, not a first-time reader."
         }
       ],
-      "grounded_in": "evidence@sha256:f5bed711abaef7b64f85a43420bf9739d9da05454ac374903f3ceae3d648e650"
+      "grounded_in": "evidence@sha256:8091e0462922b3e68c9a1bf3d03f830c1b989c6dfeb30b99dfa8454efba30891"
     }
   },
   "floor": {
@@ -6894,29 +7436,29 @@
         "statement": "Do not concede on Exclusions from Confidential Information.",
         "rationale": "Authored by the legal owner in posture interview v1, question sacred_clauses.",
         "x_signed_by": "Legal Owner",
-        "x_signed_at": "2026-12-04T18:32:38+00:00",
+        "x_signed_at": "2026-12-16T17:49:39+00:00",
         "x_taxonomy_id": "exclusions_from_confidential",
         "x_direction": "hold",
-        "x_signed_hash": "sha256:1773df63db785928d63e792dc519ca478e8e8f5c63b0a545a9a5a6aac935cb01"
+        "x_signed_hash": "sha256:a7d0538e0340573e55403c29d943aabd4b330b319361466605de220423714395"
       },
       {
         "id": "survival-of-confidentiality-obligations",
         "statement": "Do not concede on Survival of Confidentiality Obligations.",
         "rationale": "Authored by the legal owner in posture interview v1, question sacred_clauses.",
         "x_signed_by": "Legal Owner",
-        "x_signed_at": "2026-12-04T18:32:38+00:00",
+        "x_signed_at": "2026-12-16T17:49:39+00:00",
         "x_taxonomy_id": "survival_period",
         "x_direction": "hold",
-        "x_signed_hash": "sha256:2ccaf5e05b3e9bc8bd6ac913f3a695c0e2046ca769c0c78727cf1e745a2753ae"
+        "x_signed_hash": "sha256:ff4b5ff43c4f29612661020e09375d76875a820647a302be204f14184b10d4da"
       },
       {
         "id": "limitation-of-liability-confidentiality-carveout",
         "statement": "Limitation of liability, if present, must not apply to a breach of the confidentiality obligations in this Agreement.",
         "rationale": "A $50,000 liability cap appeared in 3 of 6 deals (epsilon-systems, theta-logistics, zeta-diagnostics) -- introduced by the counterparty in theta-logistics and zeta-diagnostics (both counterparty-paper) and carried into our own epsilon-systems draft; our taxonomy flags limitation-of-liability as normally absent from a mutual NDA because capping breach-of-confidence damages guts the agreement's only real remedy.",
         "x_signed_by": "Legal Owner",
-        "x_signed_at": "2026-12-04T18:32:41+00:00",
+        "x_signed_at": "2026-12-16T17:49:51+00:00",
         "x_taxonomy_id": "limitation_of_liability",
-        "x_signed_hash": "sha256:82633f84056df552097d0ffef970fa8c14891a3bbb35f3430f6249feeb3d78d3"
+        "x_signed_hash": "sha256:340a4051cf1ef1cf11d9c8b65a776d713805028dee8c94b819b73e41e00fe73f"
       }
     ]
   },
@@ -7229,62 +7771,9 @@
       "documents_in_scope": 6,
       "versions_total": 17,
       "unclassified": {
-        "count": 28,
-        "by_document": {
-          "beta-industries": 5,
-          "delta-ventures": 3,
-          "epsilon-systems": 3,
-          "gamma-holdings": 3,
-          "theta-logistics": 7,
-          "zeta-diagnostics": 7
-        },
-        "example_citations": [
-          {
-            "document_id": "beta-industries",
-            "version": 4,
-            "clause_path": "11",
-            "char_span": [
-              3134,
-              3343
-            ]
-          },
-          {
-            "document_id": "beta-industries",
-            "version": 4,
-            "clause_path": "13",
-            "char_span": [
-              3739,
-              4014
-            ]
-          },
-          {
-            "document_id": "beta-industries",
-            "version": 4,
-            "clause_path": "18",
-            "char_span": [
-              5021,
-              5275
-            ]
-          },
-          {
-            "document_id": "beta-industries",
-            "version": 2,
-            "clause_path": "21",
-            "char_span": [
-              5484,
-              5684
-            ]
-          },
-          {
-            "document_id": "beta-industries",
-            "version": 3,
-            "clause_path": "21",
-            "char_span": [
-              5669,
-              6040
-            ]
-          }
-        ]
+        "count": 0,
+        "by_document": {},
+        "example_citations": []
       },
       "dropped_observations": {
         "count": 5,
@@ -7306,13 +7795,13 @@
   "compiler": {
     "name": "playbook-engine",
     "version": "2.1.0",
-    "generated_at": "2026-12-04T18:32:33+00:00",
+    "generated_at": "2026-12-16T17:49:38+00:00",
     "stub_basis_present": false
   },
   "x_sidecars": {
     "precedent.jsonl": {
-      "sha256": "sha256:0c687b63a227a61351b13a33f0dd1e4f1a22dd4d6a974f8478a16c897f8691a3",
-      "records": 128
+      "sha256": "sha256:550b22299e8a3af82ed70a380681ab2d4a96034abd85212c59584bdeca6b5f41",
+      "records": 155
     }
   },
   "digest": {
@@ -7514,6 +8003,32 @@
         "refused_asks": [],
         "changed_openings": [
           {
+            "text": "The receiving party may disclose Confidential Information to the extent required by law, regulation, or court order.",
+            "n_deals": 2,
+            "n_to_standard": 0,
+            "n_struck": 0,
+            "label": "less_protective",
+            "part_map": [
+              "-"
+            ],
+            "additions": [],
+            "reason": "Compelled disclosure without the notice and minimum-disclosure conditions.",
+            "settled": "unchecked",
+            "ref": {
+              "document_id": "theta-logistics",
+              "version": 1,
+              "clause_path": "7",
+              "char_span": [
+                1370,
+                1509
+              ]
+            },
+            "precedent_ids": [
+              "prec.2cbae90493c10f2c",
+              "prec.5f2a8af137fc29ac"
+            ]
+          },
+          {
             "text": "If Recipient is required by law or legal process to disclose Confidential Information, it shall disclose only that portion legally required.",
             "n_deals": 1,
             "n_to_standard": 1,
@@ -7541,7 +8056,7 @@
         ],
         "n_variants_total": 1,
         "n_refused_total": 0,
-        "n_changed_openings_total": 1,
+        "n_changed_openings_total": 2,
         "n_signed_without_verified": 0,
         "n_signed_without_possible": 0,
         "verified_absent_deals": []
@@ -7709,23 +8224,23 @@
         "verified_absent_deals": []
       },
       {
-        "id": "clause.definition_confidential_info",
-        "taxonomy_id": "definition_confidential_info",
-        "title": "Definition of Confidential Information",
+        "id": "clause.data_protection_personal_data",
+        "taxonomy_id": "data_protection_personal_data",
+        "title": "Data Protection / Personal Data",
         "our_standard": {
           "parts": [
             {
-              "part_id": "2b545423",
-              "text": "\"Confidential Information\" means non-public information disclosed by Discloser that is designated as confidential at the time of disclosure or that a reasonable person would understand to be confidential given its nature and the circumstances of disclosure. Information disclosed orally need not be reduced to writing in order to be protected."
+              "part_id": "9f3626c2",
+              "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed."
             }
           ],
           "source_ref": {
             "document_id": "template",
             "version": "template",
-            "clause_path": "3",
+            "clause_path": "18",
             "char_span": [
-              584,
-              969
+              4842,
+              5096
             ]
           }
         },
@@ -7756,6 +8271,85 @@
         "n_changed_openings_total": 0,
         "n_signed_without_verified": 0,
         "n_signed_without_possible": 2,
+        "verified_absent_deals": []
+      },
+      {
+        "id": "clause.definition_confidential_info",
+        "taxonomy_id": "definition_confidential_info",
+        "title": "Definition of Confidential Information",
+        "our_standard": {
+          "parts": [
+            {
+              "part_id": "2b545423",
+              "text": "\"Confidential Information\" means non-public information disclosed by Discloser that is designated as confidential at the time of disclosure or that a reasonable person would understand to be confidential given its nature and the circumstances of disclosure. Information disclosed orally need not be reduced to writing in order to be protected."
+            }
+          ],
+          "source_ref": {
+            "document_id": "template",
+            "version": "template",
+            "clause_path": "3",
+            "char_span": [
+              584,
+              969
+            ]
+          }
+        },
+        "n_deals": 6,
+        "first_signed": "2022-03",
+        "last_signed": "2022-11",
+        "n_signed_standard": 4,
+        "n_opened_standard": 4,
+        "n_kept_standard": 4,
+        "standard_history": {
+          "forms": [],
+          "why_changed": null
+        },
+        "positions": {
+          "standard": 4,
+          "equivalent": 0,
+          "more_protective": 2,
+          "less_protective": 0,
+          "mixed": 0,
+          "different_concept": 0,
+          "unjudged": 0
+        },
+        "signed_variants": [
+          {
+            "text": "\"Confidential Information\" means all information disclosed by one party to the other, in any form, whether or not marked or identified as confidential, relating to the disclosing party's business, products, customers, finances, or technology.",
+            "n_deals": 2,
+            "first_signed": null,
+            "last_signed": null,
+            "n_from_standard": 0,
+            "n_unchanged": 2,
+            "label": "more_protective",
+            "part_map": [
+              "+"
+            ],
+            "additions": [],
+            "reason": "A broader definition that does not depend on marking or a reasonable-person test.",
+            "settled": "unchecked",
+            "ref": {
+              "document_id": "theta-logistics",
+              "version": 2,
+              "clause_path": "2",
+              "char_span": [
+                310,
+                580
+              ]
+            },
+            "precedent_ids": [
+              "prec.43748ae78281d288",
+              "prec.4f2f5105d0ead0c3"
+            ]
+          }
+        ],
+        "refused_asks": [],
+        "changed_openings": [],
+        "n_variants_total": 1,
+        "n_refused_total": 0,
+        "n_changed_openings_total": 0,
+        "n_signed_without_verified": 0,
+        "n_signed_without_possible": 0,
         "verified_absent_deals": []
       },
       {
@@ -8447,7 +9041,7 @@
             ]
           }
         },
-        "n_deals": 4,
+        "n_deals": 6,
         "first_signed": "2022-03",
         "last_signed": "2022-11",
         "n_signed_standard": 4,
@@ -8459,21 +9053,55 @@
         },
         "positions": {
           "standard": 4,
-          "equivalent": 0,
+          "equivalent": 2,
           "more_protective": 0,
           "less_protective": 0,
           "mixed": 0,
           "different_concept": 0,
           "unjudged": 0
         },
-        "signed_variants": [],
+        "signed_variants": [
+          {
+            "label": "equivalent",
+            "n_deals": 2,
+            "n_texts": 1,
+            "n_from_standard": 0,
+            "n_unchanged": 2,
+            "settled_counts": {
+              "agreed": 0,
+              "adjudicated": 0,
+              "unchecked": 1,
+              "owner": 0
+            },
+            "first_signed": null,
+            "last_signed": null,
+            "exemplars": [
+              {
+                "text": "Nothing in this Agreement grants any license or right under any intellectual property of the disclosing party.",
+                "ref": {
+                  "document_id": "theta-logistics",
+                  "version": 2,
+                  "clause_path": "11",
+                  "char_span": [
+                    2212,
+                    2337
+                  ]
+                }
+              }
+            ],
+            "precedent_ids": [
+              "prec.0c5cdf50c504dd9d",
+              "prec.9dcaf369a8a32489"
+            ]
+          }
+        ],
         "refused_asks": [],
         "changed_openings": [],
-        "n_variants_total": 0,
+        "n_variants_total": 1,
         "n_refused_total": 0,
         "n_changed_openings_total": 0,
         "n_signed_without_verified": 0,
-        "n_signed_without_possible": 2,
+        "n_signed_without_possible": 0,
         "verified_absent_deals": []
       },
       {
@@ -8497,7 +9125,7 @@
             ]
           }
         },
-        "n_deals": 4,
+        "n_deals": 6,
         "first_signed": "2022-03",
         "last_signed": "2022-11",
         "n_signed_standard": 4,
@@ -8511,19 +9139,48 @@
           "standard": 4,
           "equivalent": 0,
           "more_protective": 0,
-          "less_protective": 0,
+          "less_protective": 2,
           "mixed": 0,
           "different_concept": 0,
           "unjudged": 0
         },
-        "signed_variants": [],
+        "signed_variants": [
+          {
+            "text": "This Agreement does not obligate either party to enter into any further agreement or transaction.",
+            "n_deals": 2,
+            "first_signed": null,
+            "last_signed": null,
+            "n_from_standard": 0,
+            "n_unchanged": 2,
+            "label": "less_protective",
+            "part_map": [
+              "-"
+            ],
+            "additions": [],
+            "reason": "A short no-obligation clause without the no-exclusivity and freedom-to-deal statements.",
+            "settled": "unchecked",
+            "ref": {
+              "document_id": "theta-logistics",
+              "version": 2,
+              "clause_path": "14",
+              "char_span": [
+                2611,
+                2726
+              ]
+            },
+            "precedent_ids": [
+              "prec.78ec37cd325cf2db",
+              "prec.e070cb648646e18e"
+            ]
+          }
+        ],
         "refused_asks": [],
         "changed_openings": [],
-        "n_variants_total": 0,
+        "n_variants_total": 1,
         "n_refused_total": 0,
         "n_changed_openings_total": 0,
         "n_signed_without_verified": 0,
-        "n_signed_without_possible": 2,
+        "n_signed_without_possible": 0,
         "verified_absent_deals": []
       },
       {
@@ -8609,6 +9266,113 @@
         "n_signed_without_verified": 0,
         "n_signed_without_possible": 0,
         "verified_absent_deals": []
+      },
+      {
+        "id": "clause.non_solicitation_employees",
+        "taxonomy_id": "non_solicitation_employees",
+        "title": "Non-Solicitation of Employees",
+        "our_standard": null,
+        "n_deals": 1,
+        "first_signed": "2022-03",
+        "last_signed": "2022-03",
+        "n_signed_standard": 0,
+        "n_opened_standard": 0,
+        "n_kept_standard": 0,
+        "standard_history": {
+          "forms": [],
+          "why_changed": null
+        },
+        "positions": {
+          "standard": 0,
+          "equivalent": 0,
+          "more_protective": 0,
+          "less_protective": 0,
+          "mixed": 0,
+          "different_concept": 0,
+          "unjudged": 0
+        },
+        "signed_variants": [],
+        "refused_asks": [
+          {
+            "text": "For a period of six (6) months following the date of this Agreement, neither party shall directly solicit for employment any employee of the other party who was directly involved in the discussions contemplated by this Agreement.",
+            "n_deals": 1,
+            "first_signed": "2022-03",
+            "last_signed": "2022-03",
+            "label": null,
+            "part_map": null,
+            "additions": null,
+            "reason": null,
+            "settled": null,
+            "ref": {
+              "document_id": "beta-industries",
+              "version": 3,
+              "clause_path": "21",
+              "char_span": [
+                5669,
+                6040
+              ]
+            },
+            "precedent_ids": [
+              "prec.cbfc8cc63f4ca955"
+            ]
+          },
+          {
+            "text": "For a period of twelve (12) months following the date of this Agreement, neither party shall directly or indirectly solicit for employment or hire any employee of the other party.",
+            "n_deals": 1,
+            "first_signed": "2022-03",
+            "last_signed": "2022-03",
+            "label": null,
+            "part_map": null,
+            "additions": null,
+            "reason": null,
+            "settled": null,
+            "ref": {
+              "document_id": "beta-industries",
+              "version": 2,
+              "clause_path": "21",
+              "char_span": [
+                5484,
+                5684
+              ]
+            },
+            "precedent_ids": [
+              "prec.cbfc8cc63f4ca955"
+            ]
+          }
+        ],
+        "changed_openings": [],
+        "n_variants_total": 0,
+        "n_refused_total": 2,
+        "n_changed_openings_total": 0,
+        "n_signed_without_verified": 6,
+        "n_signed_without_possible": 0,
+        "verified_absent_deals": [
+          {
+            "document_id": "gamma-holdings",
+            "signed_on": "2022-11-30",
+            "absence_id": "abs.90f588a65cc1a98b"
+          },
+          {
+            "document_id": "epsilon-systems",
+            "signed_on": "2022-09-12",
+            "absence_id": "abs.3a373be6f494e8c0"
+          },
+          {
+            "document_id": "delta-ventures",
+            "signed_on": "2022-06-02",
+            "absence_id": "abs.df0e4bdce21808e1"
+          },
+          {
+            "document_id": "beta-industries",
+            "signed_on": "2022-03-16",
+            "absence_id": "abs.661085407362e76b"
+          },
+          {
+            "document_id": "theta-logistics",
+            "signed_on": null,
+            "absence_id": "abs.7ab6939b227def0e"
+          }
+        ]
       },
       {
         "id": "clause.notice_of_unauthorized_disclosure",
@@ -8790,7 +9554,7 @@
             ]
           }
         },
-        "n_deals": 4,
+        "n_deals": 6,
         "first_signed": "2022-03",
         "last_signed": "2022-11",
         "n_signed_standard": 0,
@@ -8802,7 +9566,7 @@
         },
         "positions": {
           "standard": 0,
-          "equivalent": 4,
+          "equivalent": 6,
           "more_protective": 0,
           "less_protective": 0,
           "mixed": 0,
@@ -8812,14 +9576,14 @@
         "signed_variants": [
           {
             "label": "equivalent",
-            "n_deals": 4,
-            "n_texts": 4,
+            "n_deals": 6,
+            "n_texts": 6,
             "n_from_standard": 0,
-            "n_unchanged": 4,
+            "n_unchanged": 6,
             "settled_counts": {
               "agreed": 0,
               "adjudicated": 0,
-              "unchecked": 4,
+              "unchecked": 6,
               "owner": 0
             },
             "first_signed": "2022-03",
@@ -8852,7 +9616,9 @@
             ],
             "precedent_ids": [
               "prec.1073f6d32012245b",
+              "prec.215fecf8cdbe1843",
               "prec.22bd3a0c133a8b5b",
+              "prec.34372d8728e3aff1",
               "prec.7631f2a27978434a",
               "prec.c41aecf4ae2be952"
             ]
@@ -8860,11 +9626,11 @@
         ],
         "refused_asks": [],
         "changed_openings": [],
-        "n_variants_total": 4,
+        "n_variants_total": 6,
         "n_refused_total": 0,
         "n_changed_openings_total": 0,
         "n_signed_without_verified": 0,
-        "n_signed_without_possible": 2,
+        "n_signed_without_possible": 0,
         "verified_absent_deals": []
       },
       {
@@ -8888,7 +9654,7 @@
             ]
           }
         },
-        "n_deals": 4,
+        "n_deals": 6,
         "first_signed": "2022-03",
         "last_signed": "2022-11",
         "n_signed_standard": 4,
@@ -8903,18 +9669,49 @@
           "equivalent": 0,
           "more_protective": 0,
           "less_protective": 0,
-          "mixed": 0,
+          "mixed": 2,
           "different_concept": 0,
           "unjudged": 0
         },
-        "signed_variants": [],
+        "signed_variants": [
+          {
+            "text": "The receiving party may disclose Confidential Information to its employees who need to know it for the permitted use and who are subject to written confidentiality obligations.",
+            "n_deals": 2,
+            "first_signed": null,
+            "last_signed": null,
+            "n_from_standard": 0,
+            "n_unchanged": 2,
+            "label": "mixed",
+            "part_map": [
+              "+"
+            ],
+            "additions": [
+              "-"
+            ],
+            "reason": "A narrower disclosure circle, but no responsibility for breaches by those it discloses to.",
+            "settled": "unchecked",
+            "ref": {
+              "document_id": "theta-logistics",
+              "version": 2,
+              "clause_path": "6",
+              "char_span": [
+                1360,
+                1563
+              ]
+            },
+            "precedent_ids": [
+              "prec.593a4f4882090387",
+              "prec.98147768daf82e5f"
+            ]
+          }
+        ],
         "refused_asks": [],
         "changed_openings": [],
-        "n_variants_total": 0,
+        "n_variants_total": 1,
         "n_refused_total": 0,
         "n_changed_openings_total": 0,
         "n_signed_without_verified": 0,
-        "n_signed_without_possible": 2,
+        "n_signed_without_possible": 0,
         "verified_absent_deals": []
       },
       {
@@ -8938,7 +9735,91 @@
             ]
           }
         },
-        "n_deals": 4,
+        "n_deals": 6,
+        "first_signed": "2022-03",
+        "last_signed": "2022-11",
+        "n_signed_standard": 4,
+        "n_opened_standard": 4,
+        "n_kept_standard": 4,
+        "standard_history": {
+          "forms": [],
+          "why_changed": null
+        },
+        "positions": {
+          "standard": 4,
+          "equivalent": 2,
+          "more_protective": 0,
+          "less_protective": 0,
+          "mixed": 0,
+          "different_concept": 0,
+          "unjudged": 0
+        },
+        "signed_variants": [
+          {
+            "label": "equivalent",
+            "n_deals": 2,
+            "n_texts": 1,
+            "n_from_standard": 0,
+            "n_unchanged": 2,
+            "settled_counts": {
+              "agreed": 0,
+              "adjudicated": 0,
+              "unchecked": 1,
+              "owner": 0
+            },
+            "first_signed": null,
+            "last_signed": null,
+            "exemplars": [
+              {
+                "text": "The receiving party shall use Confidential Information only to evaluate the business opportunity described above.",
+                "ref": {
+                  "document_id": "theta-logistics",
+                  "version": 2,
+                  "clause_path": "4",
+                  "char_span": [
+                    1012,
+                    1160
+                  ]
+                }
+              }
+            ],
+            "precedent_ids": [
+              "prec.227532a4109651ca",
+              "prec.a1b3025c724e6706"
+            ]
+          }
+        ],
+        "refused_asks": [],
+        "changed_openings": [],
+        "n_variants_total": 1,
+        "n_refused_total": 0,
+        "n_changed_openings_total": 0,
+        "n_signed_without_verified": 0,
+        "n_signed_without_possible": 0,
+        "verified_absent_deals": []
+      },
+      {
+        "id": "clause.residuals",
+        "taxonomy_id": "residuals",
+        "title": "Residuals",
+        "our_standard": {
+          "parts": [
+            {
+              "part_id": "f296c2a6",
+              "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement."
+            }
+          ],
+          "source_ref": {
+            "document_id": "template",
+            "version": "template",
+            "clause_path": "13",
+            "char_span": [
+              3560,
+              3835
+            ]
+          }
+        },
+        "n_deals": 5,
         "first_signed": "2022-03",
         "last_signed": "2022-11",
         "n_signed_standard": 4,
@@ -8958,51 +9839,19 @@
           "unjudged": 0
         },
         "signed_variants": [],
-        "refused_asks": [],
-        "changed_openings": [],
-        "n_variants_total": 0,
-        "n_refused_total": 0,
-        "n_changed_openings_total": 0,
-        "n_signed_without_verified": 0,
-        "n_signed_without_possible": 2,
-        "verified_absent_deals": []
-      },
-      {
-        "id": "clause.residuals",
-        "taxonomy_id": "residuals",
-        "title": "Residuals",
-        "our_standard": null,
-        "n_deals": 1,
-        "first_signed": null,
-        "last_signed": null,
-        "n_signed_standard": 0,
-        "n_opened_standard": 0,
-        "n_kept_standard": 0,
-        "standard_history": {
-          "forms": [],
-          "why_changed": null
-        },
-        "positions": {
-          "standard": 0,
-          "equivalent": 0,
-          "more_protective": 0,
-          "less_protective": 0,
-          "mixed": 0,
-          "different_concept": 0,
-          "unjudged": 0
-        },
-        "signed_variants": [],
         "refused_asks": [
           {
             "text": "Notwithstanding anything to the contrary in this Agreement, the receiving party may use Residuals for any purpose. Residuals means information retained in the unaided memory of individuals who have had access to Confidential Information.",
             "n_deals": 1,
             "first_signed": null,
             "last_signed": null,
-            "label": null,
-            "part_map": null,
-            "additions": null,
-            "reason": null,
-            "settled": null,
+            "label": "less_protective",
+            "part_map": [
+              "-"
+            ],
+            "additions": [],
+            "reason": "A residuals clause that lets the recipient use what its people remember for any purpose.",
+            "settled": "unchecked",
             "ref": {
               "document_id": "zeta-diagnostics",
               "version": 2,
@@ -9022,7 +9871,7 @@
         "n_refused_total": 1,
         "n_changed_openings_total": 0,
         "n_signed_without_verified": 0,
-        "n_signed_without_possible": 6,
+        "n_signed_without_possible": 2,
         "verified_absent_deals": []
       },
       {
@@ -9046,7 +9895,7 @@
             ]
           }
         },
-        "n_deals": 4,
+        "n_deals": 6,
         "first_signed": "2022-03",
         "last_signed": "2022-11",
         "n_signed_standard": 4,
@@ -9059,20 +9908,49 @@
         "positions": {
           "standard": 4,
           "equivalent": 0,
-          "more_protective": 0,
+          "more_protective": 2,
           "less_protective": 0,
           "mixed": 0,
           "different_concept": 0,
           "unjudged": 0
         },
-        "signed_variants": [],
+        "signed_variants": [
+          {
+            "text": "On written request, the receiving party shall promptly return or destroy all Confidential Information and all copies of it.",
+            "n_deals": 2,
+            "first_signed": null,
+            "last_signed": null,
+            "n_from_standard": 0,
+            "n_unchanged": 2,
+            "label": "more_protective",
+            "part_map": [
+              "+"
+            ],
+            "additions": [],
+            "reason": "Stricter return: no retained copies allowed, though certification is not mentioned.",
+            "settled": "unchecked",
+            "ref": {
+              "document_id": "theta-logistics",
+              "version": 2,
+              "clause_path": "10",
+              "char_span": [
+                2064,
+                2211
+              ]
+            },
+            "precedent_ids": [
+              "prec.1837dfb131b0af33",
+              "prec.a6eaec4fb4e2fe01"
+            ]
+          }
+        ],
         "refused_asks": [],
         "changed_openings": [],
-        "n_variants_total": 0,
+        "n_variants_total": 1,
         "n_refused_total": 0,
         "n_changed_openings_total": 0,
         "n_signed_without_verified": 0,
-        "n_signed_without_possible": 2,
+        "n_signed_without_possible": 0,
         "verified_absent_deals": []
       },
       {
@@ -9469,22 +10347,59 @@
         "n_signed_without_verified": 0,
         "n_signed_without_possible": 0,
         "verified_absent_deals": []
+      },
+      {
+        "id": "clause.trade_secret_carve_out",
+        "taxonomy_id": "trade_secret_carve_out",
+        "title": "Trade Secret Carve-Out",
+        "our_standard": {
+          "parts": [
+            {
+              "part_id": "73e77151",
+              "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law."
+            }
+          ],
+          "source_ref": {
+            "document_id": "template",
+            "version": "template",
+            "clause_path": "11",
+            "char_span": [
+              2955,
+              3164
+            ]
+          }
+        },
+        "n_deals": 4,
+        "first_signed": "2022-03",
+        "last_signed": "2022-11",
+        "n_signed_standard": 4,
+        "n_opened_standard": 4,
+        "n_kept_standard": 4,
+        "standard_history": {
+          "forms": [],
+          "why_changed": null
+        },
+        "positions": {
+          "standard": 4,
+          "equivalent": 0,
+          "more_protective": 0,
+          "less_protective": 0,
+          "mixed": 0,
+          "different_concept": 0,
+          "unjudged": 0
+        },
+        "signed_variants": [],
+        "refused_asks": [],
+        "changed_openings": [],
+        "n_variants_total": 0,
+        "n_refused_total": 0,
+        "n_changed_openings_total": 0,
+        "n_signed_without_verified": 0,
+        "n_signed_without_possible": 2,
+        "verified_absent_deals": []
       }
     ],
-    "uncovered_clause_types": [
-      {
-        "taxonomy_id": "data_protection_personal_data",
-        "label": "Data Protection / Personal Data"
-      },
-      {
-        "taxonomy_id": "non_solicitation_employees",
-        "label": "Non-Solicitation of Employees"
-      },
-      {
-        "taxonomy_id": "trade_secret_carve_out",
-        "label": "Trade Secret Carve-Out"
-      }
-    ]
+    "uncovered_clause_types": []
   },
   "manifest": {
     "hard_rules": [
@@ -9579,15 +10494,15 @@
       "floor_rules": [],
       "excerpts": [
         {
-          "precedent_id": "prec.ffa283342815c2f1",
+          "precedent_id": "prec.2cbae90493c10f2c",
           "kind": "changed_opening",
-          "opening": "If Recipient is required by law or legal process to disclose Confidential Information, it shall disclose only that portion legally required.",
-          "signed": "If Recipient is required by law or legal process to disclose Confidential Information, it shall, where legally permitted, give Discloser prompt written notice so that Discloser may seek a protective order, and shall disclose only that portion legally required.",
+          "opening": "The receiving party may disclose Confidential Information to the extent required by law, regulation, or court order.",
+          "signed": "The receiving party may disclose Confidential Information to the extent required by law, regulation, or court order, provided that it gives the disclosing party prompt written notice where legally permitted and discloses only the portion legally required.",
           "outcome": "signed",
           "vs_standard": {
             "label": "less_protective",
             "label_by": "parts",
-            "reason": "No notice before a compelled disclosure.",
+            "reason": "Compelled disclosure without the notice and minimum-disclosure conditions.",
             "settled": "unchecked",
             "part_map": [
               "-"
@@ -9595,27 +10510,9 @@
             "part_reasons": [
               {
                 "part_id": "508230d8",
-                "reason": "Drops the prompt written notice before a compelled disclosure, so the Discloser cannot seek a protective order."
+                "reason": "Allows disclosure required by law with no prior notice to the discloser and no limit to the portion legally required."
               }
             ],
-            "additions": []
-          }
-        },
-        {
-          "precedent_id": "prec.2cbae90493c10f2c",
-          "kind": "signed_variant",
-          "opening": null,
-          "signed": "The receiving party may disclose Confidential Information to the extent required by law, regulation, or court order, provided that it gives the disclosing party prompt written notice where legally permitted and discloses only the portion legally required.",
-          "outcome": "signed",
-          "vs_standard": {
-            "label": "equivalent",
-            "label_by": "parts",
-            "reason": "Same duty to disclose only what is legally required after prompt written notice where permitted.",
-            "settled": "unchecked",
-            "part_map": [
-              "="
-            ],
-            "part_reasons": [],
             "additions": []
           }
         }
@@ -9702,6 +10599,24 @@
       "n_omitted": 0,
       "omitted_precedent_ids": []
     },
+    "clause.data_protection_personal_data": {
+      "clause_id": "clause.data_protection_personal_data",
+      "taxonomy_id": "data_protection_personal_data",
+      "title": "Data Protection / Personal Data",
+      "our_standard": {
+        "parts": [
+          {
+            "part_id": "9f3626c2",
+            "text": "If Confidential Information includes personal data, each party shall handle it in compliance with applicable data protection law. The parties shall enter into a separate data processing agreement before any personal data is disclosed."
+          }
+        ]
+      },
+      "n_floor_rules": 0,
+      "floor_rules": [],
+      "excerpts": [],
+      "n_omitted": 0,
+      "omitted_precedent_ids": []
+    },
     "clause.definition_confidential_info": {
       "clause_id": "clause.definition_confidential_info",
       "taxonomy_id": "definition_confidential_info",
@@ -9716,7 +10631,31 @@
       },
       "n_floor_rules": 0,
       "floor_rules": [],
-      "excerpts": [],
+      "excerpts": [
+        {
+          "precedent_id": "prec.43748ae78281d288",
+          "kind": "signed_variant",
+          "opening": null,
+          "signed": "\"Confidential Information\" means all information disclosed by one party to the other, in any form, whether or not marked or identified as confidential, relating to the disclosing party's business, products, customers, finances, or technology.",
+          "outcome": "signed",
+          "vs_standard": {
+            "label": "more_protective",
+            "label_by": "parts",
+            "reason": "A broader definition that does not depend on marking or a reasonable-person test.",
+            "settled": "unchecked",
+            "part_map": [
+              "+"
+            ],
+            "part_reasons": [
+              {
+                "part_id": "2b545423",
+                "reason": "Covers all information relating to the discloser's business, marked or not, rather than only designated or evidently confidential information."
+              }
+            ],
+            "additions": []
+          }
+        }
+      ],
       "n_omitted": 0,
       "omitted_precedent_ids": []
     },
@@ -10063,7 +11002,26 @@
       },
       "n_floor_rules": 0,
       "floor_rules": [],
-      "excerpts": [],
+      "excerpts": [
+        {
+          "precedent_id": "prec.0c5cdf50c504dd9d",
+          "kind": "signed_variant",
+          "opening": null,
+          "signed": "Nothing in this Agreement grants any license or right under any intellectual property of the disclosing party.",
+          "outcome": "signed",
+          "vs_standard": {
+            "label": "equivalent",
+            "label_by": "parts",
+            "reason": "The same no-license grant; ownership retention is implicit.",
+            "settled": "unchecked",
+            "part_map": [
+              "="
+            ],
+            "part_reasons": [],
+            "additions": []
+          }
+        }
+      ],
       "n_omitted": 0,
       "omitted_precedent_ids": []
     },
@@ -10081,7 +11039,31 @@
       },
       "n_floor_rules": 0,
       "floor_rules": [],
-      "excerpts": [],
+      "excerpts": [
+        {
+          "precedent_id": "prec.78ec37cd325cf2db",
+          "kind": "signed_variant",
+          "opening": null,
+          "signed": "This Agreement does not obligate either party to enter into any further agreement or transaction.",
+          "outcome": "signed",
+          "vs_standard": {
+            "label": "less_protective",
+            "label_by": "parts",
+            "reason": "A short no-obligation clause without the no-exclusivity and freedom-to-deal statements.",
+            "settled": "unchecked",
+            "part_map": [
+              "-"
+            ],
+            "part_reasons": [
+              {
+                "part_id": "f041c579",
+                "reason": "Keeps only the no-obligation statement and drops no exclusivity, freedom to talk to third parties and the right to end discussions."
+              }
+            ],
+            "additions": []
+          }
+        }
+      ],
       "n_omitted": 0,
       "omitted_precedent_ids": []
     },
@@ -10117,6 +11099,26 @@
             "part_reasons": [],
             "additions": []
           }
+        }
+      ],
+      "n_omitted": 0,
+      "omitted_precedent_ids": []
+    },
+    "clause.non_solicitation_employees": {
+      "clause_id": "clause.non_solicitation_employees",
+      "taxonomy_id": "non_solicitation_employees",
+      "title": "Non-Solicitation of Employees",
+      "our_standard": null,
+      "n_floor_rules": 0,
+      "floor_rules": [],
+      "excerpts": [
+        {
+          "precedent_id": "prec.cbfc8cc63f4ca955",
+          "kind": "refused_ask",
+          "opening": "For a period of six (6) months following the date of this Agreement, neither party shall directly solicit for employment any employee of the other party who was directly involved in the discussions contemplated by this Agreement. This restriction does not apply to general advertising or to an employee who approaches a party on an unsolicited basis.",
+          "signed": null,
+          "outcome": "ask_refused",
+          "vs_standard": null
         }
       ],
       "n_omitted": 0,
@@ -10262,7 +11264,36 @@
       },
       "n_floor_rules": 0,
       "floor_rules": [],
-      "excerpts": [],
+      "excerpts": [
+        {
+          "precedent_id": "prec.593a4f4882090387",
+          "kind": "signed_variant",
+          "opening": null,
+          "signed": "The receiving party may disclose Confidential Information to its employees who need to know it for the permitted use and who are subject to written confidentiality obligations.",
+          "outcome": "signed",
+          "vs_standard": {
+            "label": "mixed",
+            "label_by": "parts",
+            "reason": "A narrower disclosure circle, but no responsibility for breaches by those it discloses to.",
+            "settled": "unchecked",
+            "part_map": [
+              "+"
+            ],
+            "part_reasons": [
+              {
+                "part_id": "c455b375",
+                "reason": "Limits disclosure to employees only, not affiliates or professional advisers."
+              }
+            ],
+            "additions": [
+              {
+                "effect": "-",
+                "summary": "Drops the statement that the recipient remains responsible for any breach by the people it discloses to."
+              }
+            ]
+          }
+        }
+      ],
       "n_omitted": 0,
       "omitted_precedent_ids": []
     },
@@ -10280,7 +11311,26 @@
       },
       "n_floor_rules": 0,
       "floor_rules": [],
-      "excerpts": [],
+      "excerpts": [
+        {
+          "precedent_id": "prec.227532a4109651ca",
+          "kind": "signed_variant",
+          "opening": null,
+          "signed": "The receiving party shall use Confidential Information only to evaluate the business opportunity described above.",
+          "outcome": "signed",
+          "vs_standard": {
+            "label": "equivalent",
+            "label_by": "parts",
+            "reason": "Use limited to evaluating the opportunity, the same restriction in different words.",
+            "settled": "unchecked",
+            "part_map": [
+              "="
+            ],
+            "part_reasons": [],
+            "additions": []
+          }
+        }
+      ],
       "n_omitted": 0,
       "omitted_precedent_ids": []
     },
@@ -10288,7 +11338,14 @@
       "clause_id": "clause.residuals",
       "taxonomy_id": "residuals",
       "title": "Residuals",
-      "our_standard": null,
+      "our_standard": {
+        "parts": [
+          {
+            "part_id": "f296c2a6",
+            "text": "Nothing in this Agreement grants Recipient the right to use Confidential Information retained in the unaided memory of its Representatives. Recipient acquires no right to use Confidential Information other than as expressly permitted by this Agreement."
+          }
+        ]
+      },
       "n_floor_rules": 0,
       "floor_rules": [],
       "excerpts": [
@@ -10298,7 +11355,22 @@
           "opening": "Notwithstanding anything to the contrary in this Agreement, the receiving party may use Residuals for any purpose. Residuals means information retained in the unaided memory of individuals who have had access to Confidential Information.",
           "signed": null,
           "outcome": "ask_refused",
-          "vs_standard": null
+          "vs_standard": {
+            "label": "less_protective",
+            "label_by": "parts",
+            "reason": "A residuals clause that lets the recipient use what its people remember for any purpose.",
+            "settled": "unchecked",
+            "part_map": [
+              "-"
+            ],
+            "part_reasons": [
+              {
+                "part_id": "f296c2a6",
+                "reason": "Grants the receiving party the right to use residuals for any purpose, the opposite of our no-residuals clause."
+              }
+            ],
+            "additions": []
+          }
         }
       ],
       "n_omitted": 0,
@@ -10318,7 +11390,31 @@
       },
       "n_floor_rules": 0,
       "floor_rules": [],
-      "excerpts": [],
+      "excerpts": [
+        {
+          "precedent_id": "prec.1837dfb131b0af33",
+          "kind": "signed_variant",
+          "opening": null,
+          "signed": "On written request, the receiving party shall promptly return or destroy all Confidential Information and all copies of it.",
+          "outcome": "signed",
+          "vs_standard": {
+            "label": "more_protective",
+            "label_by": "parts",
+            "reason": "Stricter return: no retained copies allowed, though certification is not mentioned.",
+            "settled": "unchecked",
+            "part_map": [
+              "+"
+            ],
+            "part_reasons": [
+              {
+                "part_id": "25db59b8",
+                "reason": "Requires return or destruction of all copies with no carve-out for backups or legally required retention."
+              }
+            ],
+            "additions": []
+          }
+        }
+      ],
       "n_omitted": 0,
       "omitted_precedent_ids": []
     },
@@ -10541,6 +11637,24 @@
       ],
       "n_omitted": 0,
       "omitted_precedent_ids": []
+    },
+    "clause.trade_secret_carve_out": {
+      "clause_id": "clause.trade_secret_carve_out",
+      "taxonomy_id": "trade_secret_carve_out",
+      "title": "Trade Secret Carve-Out",
+      "our_standard": {
+        "parts": [
+          {
+            "part_id": "73e77151",
+            "text": "With respect to information that constitutes a trade secret under applicable law, Recipient's obligations continue for so long as such information remains a trade secret under applicable law."
+          }
+        ]
+      },
+      "n_floor_rules": 0,
+      "floor_rules": [],
+      "excerpts": [],
+      "n_omitted": 0,
+      "omitted_precedent_ids": []
     }
   },
   "provenance_index": {
@@ -10666,15 +11780,9 @@
       ],
       "clause.compelled_disclosure": [
         {
-          "precedent_id": "prec.ffa283342815c2f1",
-          "document_id": "epsilon-systems",
-          "kind": "changed_opening",
-          "omitted": false
-        },
-        {
           "precedent_id": "prec.2cbae90493c10f2c",
           "document_id": "zeta-diagnostics",
-          "kind": "signed_variant",
+          "kind": "changed_opening",
           "omitted": false
         }
       ],
@@ -10694,7 +11802,15 @@
           "omitted": false
         }
       ],
-      "clause.definition_confidential_info": [],
+      "clause.data_protection_personal_data": [],
+      "clause.definition_confidential_info": [
+        {
+          "precedent_id": "prec.43748ae78281d288",
+          "document_id": "zeta-diagnostics",
+          "kind": "signed_variant",
+          "omitted": false
+        }
+      ],
       "clause.dispute_resolution_venue": [
         {
           "precedent_id": "prec.a9a443dd9fbd9de3",
@@ -10762,13 +11878,35 @@
           "omitted": false
         }
       ],
-      "clause.no_license_ip_ownership": [],
-      "clause.no_obligation_to_proceed": [],
+      "clause.no_license_ip_ownership": [
+        {
+          "precedent_id": "prec.0c5cdf50c504dd9d",
+          "document_id": "zeta-diagnostics",
+          "kind": "signed_variant",
+          "omitted": false
+        }
+      ],
+      "clause.no_obligation_to_proceed": [
+        {
+          "precedent_id": "prec.78ec37cd325cf2db",
+          "document_id": "theta-logistics",
+          "kind": "signed_variant",
+          "omitted": false
+        }
+      ],
       "clause.no_warranty_as_is": [
         {
           "precedent_id": "prec.06c38c92f6004e39",
           "document_id": "zeta-diagnostics",
           "kind": "signed_variant",
+          "omitted": false
+        }
+      ],
+      "clause.non_solicitation_employees": [
+        {
+          "precedent_id": "prec.cbfc8cc63f4ca955",
+          "document_id": "beta-industries",
+          "kind": "refused_ask",
           "omitted": false
         }
       ],
@@ -10796,8 +11934,22 @@
           "omitted": false
         }
       ],
-      "clause.permitted_disclosure_reps": [],
-      "clause.purpose_permitted_use": [],
+      "clause.permitted_disclosure_reps": [
+        {
+          "precedent_id": "prec.593a4f4882090387",
+          "document_id": "theta-logistics",
+          "kind": "signed_variant",
+          "omitted": false
+        }
+      ],
+      "clause.purpose_permitted_use": [
+        {
+          "precedent_id": "prec.227532a4109651ca",
+          "document_id": "zeta-diagnostics",
+          "kind": "signed_variant",
+          "omitted": false
+        }
+      ],
       "clause.residuals": [
         {
           "precedent_id": "prec.f922f60ac2c2e0d6",
@@ -10806,7 +11958,14 @@
           "omitted": false
         }
       ],
-      "clause.return_or_destruction": [],
+      "clause.return_or_destruction": [
+        {
+          "precedent_id": "prec.1837dfb131b0af33",
+          "document_id": "theta-logistics",
+          "kind": "signed_variant",
+          "omitted": false
+        }
+      ],
       "clause.severability": [
         {
           "precedent_id": "prec.719f0154b3680941",
@@ -10850,15 +12009,16 @@
           "kind": "signed_variant",
           "omitted": false
         }
-      ]
+      ],
+      "clause.trade_secret_carve_out": []
     }
   },
   "identity": {
-    "content_hash": "sha256:7871590bbe57d0cbb1ac2982ce209c7a3191313f5b3aabae9aacecd07427c53c",
+    "content_hash": "sha256:c0004abeb1f1ec080e8993e1b2d6ad759a9add0a4bd5753f74f91ed9b4fd1a5f",
     "section_digests": {
-      "evidence": "sha256:f5bed711abaef7b64f85a43420bf9739d9da05454ac374903f3ceae3d648e650",
-      "posture": "sha256:1a2e21a8b8a5b8a4b7d99f1a626d688d1df0818067829502579493b5159b1b7b",
-      "floor": "sha256:fcf45f75c67517bf63d89e883a5ab6cf1dcac0e2934fca5f4dd5342baa05942b"
+      "evidence": "sha256:8091e0462922b3e68c9a1bf3d03f830c1b989c6dfeb30b99dfa8454efba30891",
+      "posture": "sha256:debc84b5290a469650ba7e61ae632896eaa085307d34af367b62374b90a35c07",
+      "floor": "sha256:41414eee4f053fd6789c4d237b558d630731831cccb0065ed9cb4479a8c4da87"
     }
   }
 }

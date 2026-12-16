@@ -857,7 +857,10 @@ def test_v4_uncovered_clause_types_are_the_eligible_taxonomy_without_evidence() 
     assert build_digest_v5(pb)["uncovered_clause_types"] == uncovered_clause_types(pb)
 
     # The NDA example: exactly the eligible entries of spec/taxonomy/nda.yaml
-    # that no evidence clause covers.
+    # that no evidence clause covers. Since headed clauses whose heading
+    # resembles no label reach the classification judge, the example evidences
+    # every entry, so the list is empty (the synthetic case above covers a
+    # non-empty one).
     nda = json.loads((_ROOT / "examples" / "nda" / "playbook.opf.json").read_text())
     covered = {c["taxonomy_id"] for c in nda["evidence"]["clauses"]}
     expected = sorted(
@@ -865,7 +868,7 @@ def test_v4_uncovered_clause_types_are_the_eligible_taxonomy_without_evidence() 
         for e in load_taxonomy(_ROOT / "spec" / "taxonomy" / "nda.yaml").entries
         if e.is_classifier_eligible and e.id not in covered
     )
-    assert expected, "the NDA example is expected to leave some clause types uncovered"
+    assert expected == []
     assert [u["taxonomy_id"] for u in nda["digest"]["uncovered_clause_types"]] == expected
 
 
@@ -899,8 +902,12 @@ def test_v4_nda_example_acceptance() -> None:
     for tid, clause in clauses.items():
         assert clause["n_changed_openings_total"] == evidence[tid]["n_changed_openings"], tid
 
-    (opening,) = clauses["compelled_disclosure"]["changed_openings"]
-    assert opening["ref"]["document_id"] == "epsilon-systems" and opening["n_to_standard"] == 1
+    (opening,) = [
+        o
+        for o in clauses["compelled_disclosure"]["changed_openings"]
+        if o["ref"]["document_id"] == "epsilon-systems"
+    ]
+    assert opening["n_to_standard"] == 1
 
 
 def test_v4_validator_rejects_a_digest_that_disagrees_with_the_reference() -> None:
@@ -945,11 +952,25 @@ def test_v4_view_bundle_states_the_new_facts_in_plain_words(tmp_path: Path) -> N
     and which clause types have no evidence — and carry no judged label (the
     labels live in the digest JSON and the Review tab)."""
     import re
-    import shutil
 
     out_dir = tmp_path / "out"
     out_dir.mkdir()
-    shutil.copy(_ROOT / "examples" / "nda" / "playbook.opf.json", out_dir / "playbook.opf.json")
+    # The example evidences every taxonomy entry, so give it one with no
+    # evidence to show the "no evidence" lines; the digest and the content
+    # hash are recomputed, as `project` would.
+    nda = json.loads((_ROOT / "examples" / "nda" / "playbook.opf.json").read_text())
+    nda["taxonomy"]["entries"].append(
+        {
+            "id": "standstill",
+            "label": "Standstill",
+            "status": "custom",
+            "cuad_origin": None,
+            "description": "A bar on acquiring the other party's securities.",
+        }
+    )
+    nda["digest"] = build_digest_v5(nda)
+    nda["identity"]["content_hash"] = content_hash(nda)
+    (out_dir / "playbook.opf.json").write_text(json.dumps(nda), encoding="utf-8")
     result = CliRunner().invoke(cli, ["view", "bundle", str(out_dir)])
     assert result.exit_code == 0, result.output
     html = (out_dir / "index.html").read_text(encoding="utf-8")
@@ -969,7 +990,7 @@ def test_v4_view_bundle_states_the_new_facts_in_plain_words(tmp_path: Path) -> N
     assert "struck in 1" in evidence_tab
     assert "No evidence in this corpus for: " in playbook_tab
     assert "No evidence for" in evidence_tab
-    assert "Trade Secret Carve-Out" in playbook_tab
+    assert "Standstill" in playbook_tab
     for tab_html in (playbook_tab, evidence_tab):
         assert "judged equivalent to our standard" not in tab_html
         assert "protective than our standard" not in tab_html

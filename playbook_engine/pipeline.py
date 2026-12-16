@@ -45,6 +45,7 @@ from playbook_engine.clause_aligner import AlignmentJudge, align_versions
 from playbook_engine.clause_classifier import (
     AMBIGUITY_THRESHOLD,
     AUTO_CLASSIFY_THRESHOLD,
+    CLASSIFIER_VERSION,
     ClassificationJudge,
     ClassifiedClause,
     ClauseClassification,
@@ -4358,14 +4359,18 @@ def mine_corpus(
             # silently once this is switched on (issue #90).
             "normalize_trail_across_versions": normalize_trail_across_versions,
             # Producer-configurable classification bands (issue #168) change
-            # which clauses classify_tree auto-classifies, escalates to the
-            # judge, or auto-unclassifies for identical source content — a
-            # prior run's classifications under the old thresholds must not
-            # be replayed silently once these are changed.
+            # which clauses classify_tree auto-classifies and which it asks
+            # the judge about (and with which hint) for identical source
+            # content — a prior run's classifications under the old
+            # thresholds must not be replayed silently once these are changed.
             "classification_ambiguity_threshold": config.classification.ambiguity_threshold,
             "classification_auto_classify_threshold": (
                 config.classification.auto_classify_threshold
             ),
+            # classify_tree's own rules (see CLASSIFIER_VERSION): a change to
+            # how a node is matched or escalated changes L3 output for the
+            # same thresholds and source, so it busts the cache too.
+            "classifier_version": CLASSIFIER_VERSION,
             # L1-L4 output depends on which judges produced it, not just which
             # config values were passed — swapping the injected scope/
             # classification/deviation judge (e.g. stub -> real, or one real
